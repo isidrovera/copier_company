@@ -1,47 +1,49 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <odoo>
     <data>
-        <!-- Acción del Reporte para Cotizaciones -->
+
+        <!-- Acción del reporte -->
         <record id="action_report_copier_quotation" model="ir.actions.report">
             <field name="name">Cotización Múltiple de Alquiler</field>
             <field name="model">copier.quotation</field>
             <field name="report_type">qweb-pdf</field>
             <field name="report_name">copier_company.quotation_multiple_view</field>
-            <field name="report_file">copier_company.quotation_multiple_view</field>
             <field name="print_report_name">'Cotización Múltiple - %s' % object.name</field>
             <field name="binding_model_id" ref="model_copier_quotation"/>
             <field name="binding_type">report</field>
         </record>
 
-        <!-- Template del Reporte de Cotización Múltiple -->
+        <!-- Plantilla de cotización múltiple -->
         <template id="quotation_multiple_view">
             <t t-call="web.html_container">
                 <t t-foreach="docs" t-as="doc">
                     <t t-call="web.external_layout">
 
-                        <!-- Enlazamos el archivo CSS propio -->
-                        <link rel="stylesheet" href="/copier_company/static/src/css/cotizacion_styles.css"/>
+                        <link rel="stylesheet"
+                              href="/copier_company/static/src/css/cotizacion_styles.css"/>
 
-                        <!-- Header Principal -->
+                        <!-- Encabezado -->
                         <div class="main-header">
                             <div class="flex-between">
                                 <h1 style="font-size: 1.75rem; margin: 0;">
-                                    Cotización N° <t t-esc="doc.name"/>
+                                    Cotización N°
+                                    <t t-out="doc.name"/>
                                 </h1>
                             </div>
 
                             <p style="margin-top: 1rem;">
                                 <t t-if="doc.fecha_cotizacion">
-                                    <t t-esc="doc.fecha_cotizacion.strftime('%d de %B %Y')"/>
+                                    <t t-out="doc.fecha_cotizacion.strftime('%d de %B %Y')"/>
                                 </t>
                             </p>
 
                             <p style="margin: 0; font-weight: bold; color: #2E86AB;">
                                 Modalidad de Pago:
                                 <t t-if="doc.modalidad_pago_id">
-                                    <t t-esc="doc.modalidad_pago_id.name"/>
-                                    <t t-if="doc.modalidad_pago_id.descuento_porcentaje > 0">
-                                        - Descuento: <t t-esc="doc.modalidad_pago_id.descuento_porcentaje"/>%
+                                    <t t-out="doc.modalidad_pago_id.name"/>
+                                    <t t-if="doc.modalidad_pago_id.descuento_porcentaje &gt; 0">
+                                        - Descuento:
+                                        <t t-out="doc.modalidad_pago_id.descuento_porcentaje"/>%
                                     </t>
                                 </t>
                                 <t t-else="">
@@ -50,46 +52,47 @@
                             </p>
                         </div>
 
-                        <!-- Información del Cliente -->
+                        <!-- Información del cliente -->
                         <div class="section">
                             <div class="section-header">
-                                <i class="fa fa-user-circle"></i>
+                                <i class="fa fa-user-circle"/>
                                 <span>Información del Cliente</span>
                             </div>
 
                             <div class="data-grid">
+
                                 <div class="data-row">
                                     <span class="label">Atención:</span>
                                     <span class="value">
-                                        <t t-esc="doc.cliente_id.name"/>
+                                        <t t-out="doc.cliente_id.name"/>
                                     </span>
                                 </div>
 
                                 <div class="data-row">
                                     <span class="label">RUC/DNI:</span>
                                     <span class="value">
-                                        <t t-esc="doc.identificacion or 'No especificado'"/>
+                                        <t t-out="doc.identificacion or 'No especificado'"/>
                                     </span>
                                 </div>
 
                                 <div class="data-row">
                                     <span class="label">Contacto:</span>
                                     <span class="value">
-                                        <t t-esc="doc.contacto or 'No especificado'"/>
+                                        <t t-out="doc.contacto or 'No especificado'"/>
                                     </span>
                                 </div>
 
                                 <div class="data-row">
                                     <span class="label">Teléfono:</span>
                                     <span class="value">
-                                        <t t-esc="doc.telefono or 'No especificado'"/>
+                                        <t t-out="doc.telefono or 'No especificado'"/>
                                     </span>
                                 </div>
 
                                 <div class="data-row">
                                     <span class="label">Dirección:</span>
                                     <span class="value">
-                                        <t t-esc="doc.direccion or doc.cliente_id.street or 'No especificada'"/>
+                                        <t t-out="doc.direccion or doc.cliente_id.street or 'No especificada'"/>
                                     </span>
                                 </div>
 
@@ -97,76 +100,100 @@
                                     <div class="data-row">
                                         <span class="label">Sede:</span>
                                         <span class="value">
-                                            <t t-esc="doc.sede"/>
+                                            <t t-out="doc.sede"/>
                                         </span>
                                     </div>
                                 </t>
+
                             </div>
 
                             <p style="margin-top: 1rem;" class="intro-text">
-                                Nos complace presentar nuestra <strong>COTIZACIÓN MÚLTIPLE</strong> detallando las especificaciones y condiciones para el arrendamiento de los siguientes equipos multifuncionales de última generación:
+                                Nos complace presentar nuestra
+                                <strong>COTIZACIÓN MÚLTIPLE</strong>
+                                detallando las especificaciones y condiciones
+                                para el arrendamiento de los siguientes equipos
+                                multifuncionales de última generación:
                             </p>
                         </div>
 
-                        <!-- Equipos Cotizados -->
+                        <!-- Equipos multifuncionales -->
                         <div class="section">
                             <div class="section-header">
-                                <i class="fa fa-print"></i>
+                                <i class="fa fa-print"/>
                                 <span>Equipos Multifuncionales Cotizados</span>
                             </div>
 
                             <t t-foreach="doc.linea_equipos_ids" t-as="linea">
-                                <div class="equipment-item" style="margin-bottom: 2rem; border: 1px solid #ddd; padding: 1rem; border-radius: 8px; page-break-inside: avoid;">
 
+                                <div class="equipment-item"
+                                     style="margin-bottom: 2rem; border: 1px solid #ddd; padding: 1rem; border-radius: 8px; page-break-inside: avoid;">
+
+                                    <!-- Información del equipo -->
                                     <div style="text-align: center;">
+
                                         <h3 style="color: var(--primary-blue); margin-bottom: 1rem;">
-                                            <t t-esc="linea.equipo_id.name"/>
-                                            <t t-if="linea.cantidad > 1">
-                                                (Cantidad: <t t-esc="linea.cantidad"/>)
+                                            <t t-out="linea.equipo_id.name"/>
+
+                                            <t t-if="linea.cantidad &gt; 1">
+                                                (Cantidad:
+                                                <t t-out="linea.cantidad"/>)
                                             </t>
                                         </h3>
 
                                         <p style="margin: 0.5rem 0;">
                                             <strong>Marca:</strong>
-                                            <t t-esc="linea.marca_id.name or ''"/>
+                                            <t t-out="linea.marca_id.name or ''"/>
                                             |
                                             <strong>Tipo:</strong>
-                                            <t t-esc="dict(linea._fields['tipo_equipo'].selection).get(linea.tipo_equipo, '')"/>
+                                            <t t-out="dict(linea._fields['tipo_equipo'].selection).get(linea.tipo_equipo, '')"/>
                                             |
                                             <strong>Formato:</strong>
-                                            <t t-esc="(linea.formato or '').upper()"/>
+                                            <t t-out="(linea.formato or '').upper()"/>
                                         </p>
 
                                         <t t-if="linea.imagen_equipo">
-                                            <img
-                                                t-att-src="'data:image/png;base64,%s' % linea.imagen_equipo.decode('utf-8')"
-                                                class="machine-image"
-                                                style="max-height: 200px; margin: 1rem 0;"/>
+                                            <img t-att-src="image_data_uri(linea.imagen_equipo)"
+                                                 class="machine-image"
+                                                 style="max-height: 200px; margin: 1rem 0;"/>
                                         </t>
+
                                     </div>
 
-                                    <!-- Especificaciones del equipo -->
+                                    <!-- Especificaciones técnicas -->
                                     <t t-if="linea.especificaciones">
-                                        <div class="specs-section" style="margin-top: 1rem;">
+                                        <div class="specs-section"
+                                             style="margin-top: 1rem;">
+
                                             <h4>Especificaciones Técnicas:</h4>
-                                            <t t-raw="linea.especificaciones"/>
+
+                                            <t t-out="linea.especificaciones"/>
+
                                         </div>
                                     </t>
 
-                                    <!-- Tabla de importes solicitada -->
-                                    <div class="quote-box" style="margin-top: 1.5rem;">
-                                        <table class="quote-summary-table" style="width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 12px; border: 1px solid #222;">
+                                    <!-- Tabla de cotización -->
+                                    <div class="quote-box"
+                                         style="margin-top: 1.5rem;">
+
+                                        <table class="quote-summary-table"
+                                               style="width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 12px; border: 1px solid #222;">
+
                                             <thead>
                                                 <tr>
                                                     <th style="background: #d9dee7; color: #111; text-align: center; padding: 8px 10px; border: 1px solid #222; font-weight: bold;">
                                                         P.UNIT.
                                                     </th>
+
                                                     <th style="background: #d9dee7; color: #111; text-align: center; padding: 8px 10px; border: 1px solid #222; font-weight: bold;">
                                                         CANTIDAD
                                                     </th>
+
                                                     <th style="background: #d9dee7; color: #111; text-align: center; padding: 8px 10px; border: 1px solid #222; font-weight: bold;">
-                                                        TIEMPO<br/>MESES
+                                                        TIEMPO
+                                                        <br/>
+                                                        MESES
                                                     </th>
+
                                                     <th style="background: #d9dee7; color: #111; text-align: center; padding: 8px 10px; border: 1px solid #222; font-weight: bold;">
                                                         PARCIAL
                                                     </th>
@@ -174,381 +201,572 @@
                                             </thead>
 
                                             <tbody>
-                                                <!-- Fila en blanco como el formato enviado -->
+
                                                 <tr>
-                                                    <td style="height: 28px; padding: 8px 10px; border: 1px solid #222;">&#160;</td>
-                                                    <td style="height: 28px; padding: 8px 10px; border: 1px solid #222;">&#160;</td>
-                                                    <td style="height: 28px; padding: 8px 10px; border: 1px solid #222;">&#160;</td>
-                                                    <td style="height: 28px; padding: 8px 10px; border: 1px solid #222;">&#160;</td>
-                                                </tr>
-
-                                                <!-- Valores principales -->
-                                                <tr>
-                                                    <td style="padding: 10px; border: 1px solid #222; text-align: right;">
-                                                        <span style="float: left;">S/</span>
-                                                        <span t-esc="'{:,.2f}'.format(linea.precio_unitario_sin_igv or 0.0)"/>
+                                                    <td style="height: 28px; padding: 8px 10px; border: 1px solid #222;">
+                                                        &#160;
                                                     </td>
-
-                                                    <td style="padding: 10px; border: 1px solid #222; text-align: right;">
-                                                        <span t-esc="'{:,.2f}'.format(linea.cantidad or 0.0)"/>
+                                                    <td style="height: 28px; padding: 8px 10px; border: 1px solid #222;">
+                                                        &#160;
                                                     </td>
-
-                                                    <td style="padding: 10px; border: 1px solid #222; text-align: right;">
-                                                        <span t-esc="'{:,.2f}'.format(linea.tiempo_meses_cotizacion or 0.0)"/>
+                                                    <td style="height: 28px; padding: 8px 10px; border: 1px solid #222;">
+                                                        &#160;
                                                     </td>
-
-                                                    <td style="padding: 10px; border: 1px solid #222; text-align: right;">
-                                                        <span style="float: left;">S/</span>
-                                                        <span t-esc="'{:,.2f}'.format(linea.parcial_sin_igv_pdf or 0.0)"/>
+                                                    <td style="height: 28px; padding: 8px 10px; border: 1px solid #222;">
+                                                        &#160;
                                                     </td>
                                                 </tr>
 
-                                                <!-- Subtotal -->
                                                 <tr>
-                                                    <td colspan="3" style="padding: 6px 10px; border-left: 1px solid #222; border-right: 1px solid #222; text-align: center;">
+                                                    <td style="padding: 10px; border: 1px solid #222; text-align: right;">
+                                                        <span style="float: left;">S/</span>
+                                                        <span t-out="'{:,.2f}'.format(linea.precio_unitario_sin_igv or 0.0)"/>
+                                                    </td>
+
+                                                    <td style="padding: 10px; border: 1px solid #222; text-align: right;">
+                                                        <span t-out="'{:,.2f}'.format(linea.cantidad or 0.0)"/>
+                                                    </td>
+
+                                                    <td style="padding: 10px; border: 1px solid #222; text-align: right;">
+                                                        <span t-out="'{:,.2f}'.format(linea.tiempo_meses_cotizacion or 0.0)"/>
+                                                    </td>
+
+                                                    <td style="padding: 10px; border: 1px solid #222; text-align: right;">
+                                                        <span style="float: left;">S/</span>
+                                                        <span t-out="'{:,.2f}'.format(linea.parcial_sin_igv_pdf or 0.0)"/>
+                                                    </td>
+                                                </tr>
+
+                                                <tr>
+                                                    <td colspan="3"
+                                                        style="padding: 6px 10px; border-left: 1px solid #222; border-right: 1px solid #222; text-align: center;">
                                                         SUBTOTAL
                                                     </td>
+
                                                     <td style="padding: 6px 10px; border-right: 1px solid #222; text-align: right;">
                                                         <span style="float: left;">S/</span>
-                                                        <span t-esc="'{:,.2f}'.format(linea.parcial_sin_igv_pdf or 0.0)"/>
+                                                        <span t-out="'{:,.2f}'.format(linea.parcial_sin_igv_pdf or 0.0)"/>
                                                     </td>
                                                 </tr>
 
-                                                <!-- IGV -->
                                                 <tr>
-                                                    <td colspan="3" style="padding: 6px 10px; border-left: 1px solid #222; border-right: 1px solid #222; text-align: center;">
+                                                    <td colspan="3"
+                                                        style="padding: 6px 10px; border-left: 1px solid #222; border-right: 1px solid #222; text-align: center;">
                                                         IGV
                                                     </td>
+
                                                     <td style="padding: 6px 10px; border-right: 1px solid #222; text-align: right;">
                                                         <span style="float: left;">S/</span>
-                                                        <span t-esc="'{:,.2f}'.format(linea.igv_parcial_pdf or 0.0)"/>
+                                                        <span t-out="'{:,.2f}'.format(linea.igv_parcial_pdf or 0.0)"/>
                                                     </td>
                                                 </tr>
 
-                                                <!-- Total -->
                                                 <tr>
-                                                    <td colspan="3" style="padding: 8px 10px; border: 1px solid #222; border-top: 2px solid #111; text-align: center; font-weight: bold;">
+                                                    <td colspan="3"
+                                                        style="padding: 8px 10px; border: 1px solid #222; border-top: 2px solid #111; text-align: center; font-weight: bold;">
                                                         TOTAL
                                                     </td>
+
                                                     <td style="padding: 8px 10px; border: 1px solid #222; border-top: 2px solid #111; text-align: right; font-weight: bold;">
                                                         <span style="float: left;">S/</span>
-                                                        <span t-esc="'{:,.2f}'.format(linea.parcial_con_igv_pdf or 0.0)"/>
+                                                        <span t-out="'{:,.2f}'.format(linea.parcial_con_igv_pdf or 0.0)"/>
                                                     </td>
                                                 </tr>
+
                                             </tbody>
                                         </table>
                                     </div>
 
-                                    <!-- Detalles de tarifa por equipo -->
-                                    <div class="pricing-details" style="margin-top: 1.5rem;">
+                                    <!-- Detalle de tarifas -->
+                                    <div class="pricing-details"
+                                         style="margin-top: 1.5rem;">
+
                                         <div class="tariff-section">
-                                            <h4><i class="fa fa-print"></i> TARIFA BLANCO Y NEGRO</h4>
+
+                                            <!-- Tarifa blanco y negro -->
+                                            <h4>
+                                                <i class="fa fa-print"/>
+                                                TARIFA BLANCO Y NEGRO
+                                            </h4>
 
                                             <ul class="benefits-list">
+
                                                 <li>
                                                     Volumen mensual:
                                                     <strong>
-                                                        <t t-esc="'{:,}'.format(linea.volumen_mensual_bn or 0)"/> impresiones
+                                                        <t t-out="'{:,}'.format(linea.volumen_mensual_bn or 0)"/>
+                                                        impresiones
                                                     </strong>
                                                 </li>
 
                                                 <li>
                                                     Costo por impresión:
                                                     <strong>
-                                                        S/. <t t-esc="'%.4f' % (linea.precio_bn or 0.0)"/> + IGV
+                                                        S/.
+                                                        <t t-out="'%.4f' % (linea.precio_bn or 0.0)"/>
+                                                        + IGV
                                                     </strong>
                                                 </li>
 
                                                 <li>
                                                     Subtotal mensual B/N:
                                                     <strong>
-                                                        S/. <t t-esc="'%.2f' % (linea.subtotal_bn or 0.0)"/> Sin IGV
+                                                        S/.
+                                                        <t t-out="'%.2f' % (linea.subtotal_bn or 0.0)"/>
+                                                        Sin IGV
                                                     </strong>
                                                 </li>
+
                                             </ul>
 
-                                            <t t-if="linea.tipo_equipo == 'color' and linea.volumen_mensual_color > 0">
-                                                <h4 class="mt-4"><i class="fa fa-paint-brush"></i> TARIFA COLOR</h4>
+                                            <!-- Tarifa color -->
+                                            <t t-if="linea.tipo_equipo == 'color' and linea.volumen_mensual_color &gt; 0">
+
+                                                <h4 class="mt-4">
+                                                    <i class="fa fa-paint-brush"/>
+                                                    TARIFA COLOR
+                                                </h4>
 
                                                 <ul class="benefits-list">
+
                                                     <li>
                                                         Volumen mensual:
                                                         <strong>
-                                                            <t t-esc="'{:,}'.format(linea.volumen_mensual_color or 0)"/> impresiones
+                                                            <t t-out="'{:,}'.format(linea.volumen_mensual_color or 0)"/>
+                                                            impresiones
                                                         </strong>
                                                     </li>
 
                                                     <li>
                                                         Costo por impresión:
                                                         <strong>
-                                                            S/. <t t-esc="'%.4f' % (linea.precio_color or 0.0)"/> + IGV
+                                                            S/.
+                                                            <t t-out="'%.4f' % (linea.precio_color or 0.0)"/>
+                                                            + IGV
                                                         </strong>
                                                     </li>
 
                                                     <li>
                                                         Subtotal mensual Color:
                                                         <strong>
-                                                            S/. <t t-esc="'%.2f' % (linea.subtotal_color or 0.0)"/> Sin IGV
+                                                            S/.
+                                                            <t t-out="'%.2f' % (linea.subtotal_color or 0.0)"/>
+                                                            Sin IGV
                                                         </strong>
                                                     </li>
+
                                                 </ul>
                                             </t>
 
+                                            <!-- Subtotal de la línea -->
                                             <div style="background: #f8f9fa; padding: 0.5rem; border-radius: 4px; margin-top: 1rem;">
                                                 <strong>
                                                     Subtotal mensual de la línea:
-                                                    S/. <t t-esc="'%.2f' % (linea.subtotal_linea or 0.0)"/> Sin IGV
+                                                    S/.
+                                                    <t t-out="'%.2f' % (linea.subtotal_linea or 0.0)"/>
+                                                    Sin IGV
                                                 </strong>
                                             </div>
 
+                                            <!-- Observaciones del equipo -->
                                             <t t-if="linea.observaciones">
                                                 <div style="margin-top: 1rem; font-style: italic; color: #666;">
                                                     <strong>Observaciones:</strong>
-                                                    <t t-esc="linea.observaciones"/>
+                                                    <t t-out="linea.observaciones"/>
                                                 </div>
                                             </t>
+
                                         </div>
                                     </div>
+
                                 </div>
                             </t>
                         </div>
 
-                        <!-- Resumen de Totales -->
+                        <!-- Resumen general de totales -->
                         <div class="section">
+
                             <div class="section-header">
-                                <i class="fa fa-calculator"></i>
+                                <i class="fa fa-calculator"/>
                                 <span>Resumen de Totales</span>
                             </div>
 
                             <div class="pricing-details">
-                                <!-- Totales Mensuales -->
+
+                                <!-- Totales mensuales -->
                                 <div class="tariff-section">
-                                    <h4><i class="fa fa-calendar"></i> TOTALES MENSUALES BASE</h4>
+
+                                    <h4>
+                                        <i class="fa fa-calendar"/>
+                                        TOTALES MENSUALES BASE
+                                    </h4>
 
                                     <ul class="benefits-list">
+
                                         <li>
                                             Subtotal mensual:
-                                            <strong>S/. <t t-esc="'%.2f' % (doc.subtotal_mensual or 0.0)"/></strong>
+                                            <strong>
+                                                S/.
+                                                <t t-out="'%.2f' % (doc.subtotal_mensual or 0.0)"/>
+                                            </strong>
                                         </li>
 
-                                        <t t-if="doc.descuento_general > 0">
+                                        <t t-if="doc.descuento_general &gt; 0">
                                             <li>
-                                                Descuento general (<t t-esc="doc.descuento_general"/>%):
-                                                <strong>-S/. <t t-esc="'%.2f' % (doc.descuento_mensual or 0.0)"/></strong>
+                                                Descuento general
+                                                (<t t-out="doc.descuento_general"/>%):
+                                                <strong>
+                                                    -S/.
+                                                    <t t-out="'%.2f' % (doc.descuento_mensual or 0.0)"/>
+                                                </strong>
                                             </li>
                                         </t>
 
                                         <li>
                                             Subtotal con descuento:
-                                            <strong>S/. <t t-esc="'%.2f' % (doc.subtotal_con_descuento_mensual or 0.0)"/></strong>
+                                            <strong>
+                                                S/.
+                                                <t t-out="'%.2f' % (doc.subtotal_con_descuento_mensual or 0.0)"/>
+                                            </strong>
                                         </li>
 
                                         <li>
-                                            IGV (<t t-esc="doc.igv"/>%):
-                                            <strong>S/. <t t-esc="'%.2f' % (doc.igv_mensual or 0.0)"/></strong>
+                                            IGV (<t t-out="doc.igv"/>%):
+                                            <strong>
+                                                S/.
+                                                <t t-out="'%.2f' % (doc.igv_mensual or 0.0)"/>
+                                            </strong>
                                         </li>
 
                                         <li class="highlight">
-                                            <strong>Total mensual: S/. <t t-esc="'%.2f' % (doc.total_mensual or 0.0)"/></strong>
+                                            <strong>
+                                                Total mensual: S/.
+                                                <t t-out="'%.2f' % (doc.total_mensual or 0.0)"/>
+                                            </strong>
                                         </li>
+
                                     </ul>
                                 </div>
 
-                                <!-- Totales por Modalidad de Pago -->
-                                <div class="tariff-section" style="background: #e8f4fd; padding: 1rem; border-radius: 8px;">
+                                <!-- Totales por modalidad -->
+                                <div class="tariff-section"
+                                     style="background: #e8f4fd; padding: 1rem; border-radius: 8px;">
+
                                     <h4>
-                                        <i class="fa fa-credit-card"></i>
+                                        <i class="fa fa-credit-card"/>
                                         TOTALES POR MODALIDAD:
                                         <t t-if="doc.modalidad_pago_id">
-                                            <t t-esc="doc.modalidad_pago_id.name.upper()"/>
+                                            <t t-out="doc.modalidad_pago_id.name.upper()"/>
                                         </t>
                                     </h4>
 
                                     <ul class="benefits-list">
+
                                         <li>
                                             Subtotal por
                                             <t t-if="doc.modalidad_pago_id">
-                                                <t t-esc="doc.modalidad_pago_id.frecuencia_meses"/>
+                                                <t t-out="doc.modalidad_pago_id.frecuencia_meses"/>
                                             </t>
                                             <t t-else="">1</t>
                                             mes(es):
-                                            <strong>S/. <t t-esc="'%.2f' % (doc.subtotal_modalidad or 0.0)"/></strong>
+                                            <strong>
+                                                S/.
+                                                <t t-out="'%.2f' % (doc.subtotal_modalidad or 0.0)"/>
+                                            </strong>
                                         </li>
 
-                                        <t t-if="doc.modalidad_pago_id and doc.modalidad_pago_id.descuento_porcentaje > 0">
+                                        <t t-if="doc.modalidad_pago_id and doc.modalidad_pago_id.descuento_porcentaje &gt; 0">
                                             <li>
-                                                Descuento por modalidad (<t t-esc="doc.modalidad_pago_id.descuento_porcentaje"/>%):
-                                                <strong>-S/. <t t-esc="'%.2f' % (doc.descuento_modalidad or 0.0)"/></strong>
+                                                Descuento por modalidad
+                                                (<t t-out="doc.modalidad_pago_id.descuento_porcentaje"/>%):
+                                                <strong>
+                                                    -S/.
+                                                    <t t-out="'%.2f' % (doc.descuento_modalidad or 0.0)"/>
+                                                </strong>
                                             </li>
                                         </t>
 
                                         <li>
                                             Subtotal final:
-                                            <strong>S/. <t t-esc="'%.2f' % (doc.subtotal_final or 0.0)"/></strong>
+                                            <strong>
+                                                S/.
+                                                <t t-out="'%.2f' % (doc.subtotal_final or 0.0)"/>
+                                            </strong>
                                         </li>
 
                                         <li>
-                                            IGV (<t t-esc="doc.igv"/>%):
-                                            <strong>S/. <t t-esc="'%.2f' % (doc.igv_final or 0.0)"/></strong>
+                                            IGV (<t t-out="doc.igv"/>%):
+                                            <strong>
+                                                S/.
+                                                <t t-out="'%.2f' % (doc.igv_final or 0.0)"/>
+                                            </strong>
                                         </li>
+
                                     </ul>
 
                                     <div class="total-section">
-                                        <div class="total-header">TOTAL A PAGAR POR MODALIDAD</div>
+
+                                        <div class="total-header">
+                                            TOTAL A PAGAR POR MODALIDAD
+                                        </div>
+
                                         <div class="total-amount">
+
                                             <span class="currency">S/.</span>
+
                                             <span class="amount">
-                                                <t t-esc="'%.2f' % (doc.total_por_modalidad or 0.0)"/>
+                                                <t t-out="'%.2f' % (doc.total_por_modalidad or 0.0)"/>
                                             </span>
-                                            <span class="tax-note">Inc. IGV</span>
+
+                                            <span class="tax-note">
+                                                Inc. IGV
+                                            </span>
+
                                         </div>
                                     </div>
+
                                 </div>
 
-                                <!-- Información de referencia -->
+                                <!-- Beneficios adicionales -->
                                 <div class="additional-features mt-4">
+
                                     <ul class="benefits-list">
+
                                         <li class="highlight">
-                                            <strong class="text-success">Scanner ilimitado sin costo adicional en todos los equipos</strong>
+                                            <strong class="text-success">
+                                                Scanner ilimitado sin costo adicional en todos los equipos
+                                            </strong>
                                         </li>
 
                                         <li>
                                             Total anual estimado:
-                                            <strong>S/. <t t-esc="'%.2f' % (doc.total_anual or 0.0)"/></strong>
+                                            <strong>
+                                                S/.
+                                                <t t-out="'%.2f' % (doc.total_anual or 0.0)"/>
+                                            </strong>
                                         </li>
 
-                                        <li>Disponibilidad: <strong>5 días presentada la orden de compra</strong></li>
+                                        <li>
+                                            Disponibilidad:
+                                            <strong>
+                                                5 días presentada la orden de compra
+                                            </strong>
+                                        </li>
 
                                         <li>
                                             Validez de la cotización:
-                                            <strong><t t-esc="doc.validez_dias"/> días</strong>
+                                            <strong>
+                                                <t t-out="doc.validez_dias"/> días
+                                            </strong>
+
                                             <t t-if="doc.fecha_vencimiento">
-                                                (hasta <t t-esc="doc.fecha_vencimiento.strftime('%d/%m/%Y')"/>)
+                                                (hasta
+                                                <t t-out="doc.fecha_vencimiento.strftime('%d/%m/%Y')"/>)
                                             </t>
                                         </li>
+
                                     </ul>
                                 </div>
+
                             </div>
                         </div>
 
-                        <!-- Condiciones Generales -->
+                        <!-- Condiciones generales -->
                         <div class="section">
+
                             <div class="section-header">
-                                <i class="fa fa-info-circle"></i>
+                                <i class="fa fa-info-circle"/>
                                 <span>Condiciones Generales</span>
                             </div>
 
                             <div class="additional-info">
+
                                 <h4>INFORMACIÓN ADICIONAL</h4>
 
                                 <ul class="benefits-list">
-                                    <li>Tarifas en nuevos soles incluyen IGV (<t t-esc="doc.igv"/>%)</li>
+
+                                    <li>
+                                        Tarifas en nuevos soles incluyen IGV
+                                        (<t t-out="doc.igv"/>%)
+                                    </li>
 
                                     <li>
                                         Facturación según modalidad seleccionada:
                                         <strong>
                                             <t t-if="doc.modalidad_pago_id">
-                                                <t t-esc="doc.modalidad_pago_id.name"/>
+                                                <t t-out="doc.modalidad_pago_id.name"/>
                                             </t>
-                                            <t t-else="">No especificada</t>
+                                            <t t-else="">
+                                                No especificada
+                                            </t>
                                         </strong>
                                     </li>
 
-                                    <li>Incluye instalación y capacitación para todos los equipos</li>
-                                    <li>Incluye renovación de maquinaria, insumos, repuestos y servicio técnico</li>
-                                    <li>Todos los equipos se entregan calibrados y funcionando</li>
+                                    <li>
+                                        Incluye instalación y capacitación para todos los equipos
+                                    </li>
+
+                                    <li>
+                                        Incluye renovación de maquinaria, insumos, repuestos y servicio técnico
+                                    </li>
+
+                                    <li>
+                                        Todos los equipos se entregan calibrados y funcionando
+                                    </li>
+
                                 </ul>
                             </div>
 
+                            <!-- Condiciones de alquiler -->
                             <div class="conditions">
+
                                 <h4>CONDICIONES DE ALQUILER</h4>
 
                                 <ul class="benefits-list">
+
                                     <li>Los equipos se alquilan sin papel</li>
-                                    <li>Periodo de alquiler: desde entrega hasta recepción de los equipos</li>
-                                    <li>Mantenimiento preventivo cada 2 meses para todos los equipos</li>
+
+                                    <li>
+                                        Periodo de alquiler: desde entrega hasta recepción de los equipos
+                                    </li>
+
+                                    <li>
+                                        Mantenimiento preventivo cada 2 meses para todos los equipos
+                                    </li>
 
                                     <li>
                                         Contrato marco mínimo de
+
                                         <t t-if="doc.duracion_contrato_id">
-                                            <t t-esc="doc.duracion_contrato_id.name"/>
+                                            <t t-out="doc.duracion_contrato_id.name"/>
                                         </t>
-                                        <t t-else="">por definir</t>
+
+                                        <t t-else="">
+                                            por definir
+                                        </t>
                                     </li>
 
-                                    <li>Ubicación de instalación: <t t-esc="doc.direccion or 'Por definir'"/></li>
+                                    <li>
+                                        Ubicación de instalación:
+                                        <t t-out="doc.direccion or 'Por definir'"/>
+                                    </li>
 
                                     <t t-if="doc.sede">
-                                        <li>Sede: <t t-esc="doc.sede"/></li>
+                                        <li>
+                                            Sede:
+                                            <t t-out="doc.sede"/>
+                                        </li>
                                     </t>
+
                                 </ul>
+
                             </div>
 
-                            <!-- Observaciones adicionales si existen -->
+                            <!-- Observaciones adicionales -->
                             <t t-if="doc.observaciones">
+
                                 <div class="conditions">
+
                                     <h4>OBSERVACIONES ADICIONALES</h4>
+
                                     <div style="background: #f8f9fa; padding: 1rem; border-radius: 4px;">
-                                        <t t-raw="doc.observaciones"/>
+                                        <t t-out="doc.observaciones"/>
                                     </div>
+
                                 </div>
                             </t>
+
                         </div>
 
-                        <!-- Información de Pago -->
+                        <!-- Información bancaria -->
                         <div class="section payment-section">
+
                             <div class="section-header">
-                                <i class="fa fa-credit-card"></i>
+                                <i class="fa fa-credit-card"/>
                                 <span>Información de Pago</span>
                             </div>
 
                             <div class="bank-accounts">
-                                <!-- BCP -->
+
+                                <!-- Banco BCP -->
                                 <div class="bank-account">
+
                                     <div class="bank-logo">
-                                        <i class="fa fa-university"></i>
+                                        <i class="fa fa-university"/>
                                         <span class="bank-name">BCP</span>
                                     </div>
 
                                     <div class="account-details">
-                                        <div class="account-type">Cuenta Corriente - Soles</div>
-                                        <div class="account-number">191-2334609-0-07</div>
-                                        <div class="cci-number">CCI: 002-19100233460900751</div>
+
+                                        <div class="account-type">
+                                            Cuenta Corriente - Soles
+                                        </div>
+
+                                        <div class="account-number">
+                                            191-2334609-0-07
+                                        </div>
+
+                                        <div class="cci-number">
+                                            CCI: 002-19100233460900751
+                                        </div>
+
                                     </div>
                                 </div>
 
                                 <!-- Banco de la Nación -->
                                 <div class="bank-account">
+
                                     <div class="bank-logo">
-                                        <i class="fa fa-university"></i>
-                                        <span class="bank-name">Banco de la Nación</span>
+                                        <i class="fa fa-university"/>
+                                        <span class="bank-name">
+                                            Banco de la Nación
+                                        </span>
                                     </div>
 
                                     <div class="account-details">
-                                        <div class="account-type">Cuenta de Detracción</div>
-                                        <div class="account-number">00802007582</div>
+
+                                        <div class="account-type">
+                                            Cuenta de Detracción
+                                        </div>
+
+                                        <div class="account-number">
+                                            00802007582
+                                        </div>
+
                                     </div>
                                 </div>
+
                             </div>
 
                             <div class="company-info">
-                                <i class="fa fa-building"></i>
+                                <i class="fa fa-building"/>
                                 <span>A nombre de: COPIER COMPANY SAC</span>
                             </div>
+
                         </div>
 
-                        <!-- Firma -->
+                        <!-- Despedida y firma -->
                         <div style="margin-top: 3rem;">
-                            <p>Sin otro particular, quedamos a su disposición para cualquier consulta.</p>
+
+                            <p>
+                                Sin otro particular, quedamos a su disposición
+                                para cualquier consulta.
+                            </p>
 
                             <div style="margin-top: 2rem;">
+
                                 <p>Atentamente,</p>
 
                                 <div style="margin-top: 4rem;">
-                                    <div style="width: 200px; border-top: 1px solid #000;"></div>
+
+                                    <div style="width: 200px; border-top: 1px solid #000;"/>
+
                                     <p>Ejecutivo Comercial</p>
+
                                     <p>COPIER COMPANY SAC</p>
+
                                 </div>
+
                             </div>
                         </div>
 
@@ -556,5 +774,6 @@
                 </t>
             </t>
         </template>
+
     </data>
 </odoo>
