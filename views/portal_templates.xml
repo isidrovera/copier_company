@@ -40,57 +40,46 @@
 <template id="portal_my_home_copier_equipment"
           inherit_id="portal.portal_my_home"
           name="Mis Equipos y Stock de Máquinas en el Portal"
-          priority="50">
-
+          priority="50"
+          active="False">
     <xpath expr="//div[@id='oe_structure_portal_my_home_2']" position="before">
-
-        <!-- ✅ CATEGORÍA ÚNICA PARA EQUIPOS Y STOCK -->
-        <div class="o_portal_category row g-2 mt-3">
-
-            <!-- ✅ TARJETA: MIS EQUIPOS EN ALQUILER -->
-            <!-- Modelo de alquiler / equipos asignados al cliente.
-                 No pertenece al flujo de copier.stock. -->
-            <t t-call="portal.portal_docs_entry">
-                <t t-set="icon" t-value="'/copier_company/static/src/img/portal_copier_equipment.svg'"/>
-                <t t-set="title">Mis Equipos</t>
-                <t t-set="text">Consulta los equipos que tienes en alquiler</t>
-                <t t-set="url" t-value="'/my/copier/equipments'"/>
-                <t t-set="config_card" t-value="True"/>
-                <t t-set="placeholder_count" t-value="'equipment_count'"/>
-            </t>
-
-            <!-- ✅ TARJETA: STOCK DE MÁQUINAS -->
-            <!-- Modelo independiente: copier.stock.
-                 Cliente normal: ve disponibles.
-                 Distribuidor: ve importación, descarga y disponibles,
-                 según la lógica del controlador. -->
-            <t t-call="portal.portal_docs_entry">
-                <t t-set="icon" t-value="'/copier_company/static/src/img/portal_copier_stock.svg'"/>
-                <t t-set="title">Stock de Máquinas</t>
-                <t t-set="text">Consulta máquinas disponibles para reserva o compra</t>
-                <t t-set="url" t-value="'/stock-maquinas'"/>
-                <t t-set="config_card" t-value="True"/>
-                <t t-set="placeholder_count" t-value="'stock_machine_count'"/>
-            </t>
-
-            <!-- ✅ TARJETA: MIS RESERVAS / COMPRAS -->
-            <!-- Modelo independiente: copier.stock.
-                 Muestra máquinas reservadas, pendientes de pago o compradas
-                 por el usuario logueado. -->
-            <t t-call="portal.portal_docs_entry">
-                <t t-set="icon" t-value="'/copier_company/static/src/img/portal_copier_reserve.svg'"/>
-                <t t-set="title">Mis Reservas / Compras</t>
-                <t t-set="text">Revisa tus máquinas reservadas o compradas</t>
-                <t t-set="url" t-value="'/mis-maquinas'"/>
-                <t t-set="config_card" t-value="True"/>
-                <t t-set="placeholder_count" t-value="'my_stock_machine_count'"/>
-            </t>
-
-        </div>
-
+        <t t-if="False"/>
     </xpath>
-
 </template>
+
+<!-- Tarjetas nativas del portal (Odoo 20) -->
+<record id="portal_entry_copier_equipment" model="portal.entry">
+    <field name="name">Mis Equipos</field>
+    <field name="description">Consulta los equipos que tienes en alquiler</field>
+    <field name="url">/my/copier/equipments</field>
+    <field name="image" type="base64" file="copier_company/static/src/img/portal_copier_equipment.svg"/>
+    <field name="category">client_category</field>
+    <field name="sequence">40</field>
+    <field name="is_config_card" eval="True"/>
+    <field name="show_in_portal" eval="True"/>
+</record>
+
+<record id="portal_entry_copier_stock" model="portal.entry">
+    <field name="name">Stock de Máquinas</field>
+    <field name="description">Consulta máquinas disponibles para reserva o compra</field>
+    <field name="url">/stock-maquinas</field>
+    <field name="image" type="base64" file="copier_company/static/src/img/portal_copier_stock.svg"/>
+    <field name="category">client_category</field>
+    <field name="sequence">41</field>
+    <field name="is_config_card" eval="True"/>
+    <field name="show_in_portal" eval="True"/>
+</record>
+
+<record id="portal_entry_copier_reservations" model="portal.entry">
+    <field name="name">Mis Reservas / Compras</field>
+    <field name="description">Revisa tus máquinas reservadas o compradas</field>
+    <field name="url">/mis-maquinas</field>
+    <field name="image" type="base64" file="copier_company/static/src/img/portal_copier_reserve.svg"/>
+    <field name="category">client_category</field>
+    <field name="sequence">42</field>
+    <field name="is_config_card" eval="True"/>
+    <field name="show_in_portal" eval="True"/>
+</record>
 
 
 
