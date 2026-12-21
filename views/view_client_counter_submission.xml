@@ -1,399 +1,780 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- Vista List -->
+
+    <!-- Vista Lista -->
     <record id="view_client_counter_submission_list" model="ir.ui.view">
         <field name="name">client.counter.submission.list</field>
         <field name="model">client.counter.submission</field>
         <field name="arch" type="xml">
-            <list string="Contadores de Clientes"  
-                  decoration-info="state == 'pending'" 
-                  decoration-warning="state == 'reviewed'" 
+
+            <list string="Contadores de Clientes"
+                  decoration-info="state == 'pending'"
+                  decoration-warning="state == 'reviewed'"
                   decoration-primary="state == 'approved'"
-                  decoration-success="state == 'processed'" 
+                  decoration-success="state == 'processed'"
                   decoration-danger="state == 'rejected'"
                   decoration-muted="state == 'rejected'">
-                
-                <field name="secuencia" string="Número"/>
-                <field name="submission_date" string="Fecha Reporte"/>
-                <field name="equipment_id" string="Equipo"/>
-                <field name="equipment_serie" string="Serie" optional="hide"/>
-                <field name="partner_id" string="Cliente"/>
-                <field name="client_name" string="Reportante"/>
-                <field name="client_email" string="Email" optional="hide"/>
-                <field name="counter_bn" string="Contador B/N" widget="integer" sum="Total B/N"/>
-                <field name="counter_color" string="Contador Color" widget="integer" sum="Total Color"/>
-                <field name="copies_bn_period" string="Copias B/N Período" widget="integer" sum="Total Copias B/N"/>
-                <field name="copies_color_period" string="Copias Color Período" widget="integer" sum="Total Copias Color"/>
-                <field name="estimated_total_amount" string="Monto Est." widget="monetary"/>
-                <field name="currency_id" column_invisible="1"/>
-                <field name="reviewer_id" string="Revisado por" optional="show"/>
-                <field name="review_date" string="Fecha Revisión" optional="hide"/>
-                <field name="state" string="Estado" widget="badge" 
-                       decoration-info="state == 'pending'" 
-                       decoration-warning="state == 'reviewed'" 
+
+                <field name="secuencia"
+                       string="Número"/>
+
+                <field name="submission_date"
+                       string="Fecha Reporte"/>
+
+                <field name="equipment_id"
+                       string="Equipo"/>
+
+                <field name="equipment_serie"
+                       string="Serie"
+                       optional="hide"/>
+
+                <field name="partner_id"
+                       string="Cliente"/>
+
+                <field name="client_name"
+                       string="Reportante"/>
+
+                <field name="client_email"
+                       string="Email"
+                       optional="hide"/>
+
+                <field name="counter_bn"
+                       string="Contador B/N"
+                       widget="integer"
+                       sum="Total B/N"/>
+
+                <field name="counter_color"
+                       string="Contador Color"
+                       widget="integer"
+                       sum="Total Color"/>
+
+                <field name="copies_bn_period"
+                       string="Copias B/N Período"
+                       widget="integer"
+                       sum="Total Copias B/N"/>
+
+                <field name="copies_color_period"
+                       string="Copias Color Período"
+                       widget="integer"
+                       sum="Total Copias Color"/>
+
+                <field name="estimated_total_amount"
+                       string="Monto Est."
+                       widget="monetary"/>
+
+                <field name="currency_id"
+                       column_invisible="1"/>
+
+                <field name="reviewer_id"
+                       string="Revisado por"
+                       optional="show"/>
+
+                <field name="review_date"
+                       string="Fecha Revisión"
+                       optional="hide"/>
+
+                <field name="state"
+                       string="Estado"
+                       widget="badge"
+                       decoration-info="state == 'pending'"
+                       decoration-warning="state == 'reviewed'"
                        decoration-primary="state == 'approved'"
-                       decoration-success="state == 'processed'" 
+                       decoration-success="state == 'processed'"
                        decoration-danger="state == 'rejected'"/>
-                <field name="official_counter_id" string="Contador Oficial" optional="hide"/>
-                
+
+                <field name="official_counter_id"
+                       string="Contador Oficial"
+                       optional="hide"/>
+
                 <!-- Botones de acción rápida -->
-                <button name="action_review" type="object" string="Revisar" 
-                        class="btn-primary" icon="fa-eye"
+                <button name="action_review"
+                        type="object"
+                        string="Revisar"
+                        class="btn-primary"
+                        icon="fa-eye"
                         invisible="state != 'pending'"/>
-                <button name="action_approve" type="object" string="Aprobar" 
-                        class="btn-success" icon="fa-check"
+
+                <button name="action_approve"
+                        type="object"
+                        string="Aprobar"
+                        class="btn-success"
+                        icon="fa-check"
                         invisible="state not in ('pending', 'reviewed')"/>
-                <button name="action_process_to_official" type="object" string="Procesar" 
-                        class="btn-warning" icon="fa-cogs"
+
+                <button name="action_process_to_official"
+                        type="object"
+                        string="Procesar"
+                        class="btn-warning"
+                        icon="fa-cogs"
                         invisible="state != 'approved'"/>
-                <button name="action_reject" type="object" string="Rechazar" 
-                        class="btn-danger" icon="fa-times"
+
+                <button name="action_reject"
+                        type="object"
+                        string="Rechazar"
+                        class="btn-danger"
+                        icon="fa-times"
                         invisible="state not in ('pending', 'reviewed')"/>
+
             </list>
+
         </field>
     </record>
 
-    <!-- Vista Form -->
+    <!-- Vista Formulario -->
     <record id="view_client_counter_submission_form" model="ir.ui.view">
         <field name="name">client.counter.submission.form</field>
         <field name="model">client.counter.submission</field>
         <field name="arch" type="xml">
+
             <form string="Reporte de Contadores">
+
                 <header>
-                    <!-- Statusbar -->
-                    <field name="state" widget="statusbar" 
+
+                    <!-- Barra de estados -->
+                    <field name="state"
+                           widget="statusbar"
                            statusbar_visible="pending,reviewed,approved,processed"/>
-                    
+
                     <!-- Botones de acción -->
-                    <button name="action_review" string="Marcar como Revisado" type="object" 
-                            class="btn-primary" invisible="state != 'pending'"/>
-                    <button name="action_approve" string="Aprobar" type="object" 
-                            class="btn-success" invisible="state not in ('pending', 'reviewed')"/>
-                    <button name="action_process_to_official" string="Procesar a Contador Oficial" type="object" 
-                            class="btn-warning" invisible="state != 'approved'"/>
-                    <button name="action_reject" string="Rechazar" type="object" 
-                            class="btn-danger" invisible="state not in ('pending', 'reviewed')"/>
-                    <button name="action_reset_to_pending" string="Regresar a Pendiente" type="object" 
-                            class="btn-secondary" invisible="state == 'pending'"/>
+                    <button name="action_review"
+                            string="Marcar como Revisado"
+                            type="object"
+                            class="btn-primary"
+                            invisible="state != 'pending'"/>
+
+                    <button name="action_approve"
+                            string="Aprobar"
+                            type="object"
+                            class="btn-success"
+                            invisible="state not in ('pending', 'reviewed')"/>
+
+                    <button name="action_process_to_official"
+                            string="Procesar a Contador Oficial"
+                            type="object"
+                            class="btn-warning"
+                            invisible="state != 'approved'"/>
+
+                    <button name="action_reject"
+                            string="Rechazar"
+                            type="object"
+                            class="btn-danger"
+                            invisible="state not in ('pending', 'reviewed')"/>
+
+                    <button name="action_reset_to_pending"
+                            string="Regresar a Pendiente"
+                            type="object"
+                            class="btn-secondary"
+                            invisible="state == 'pending'"/>
+
                 </header>
 
                 <sheet>
-                    <!-- Título y badges -->
+
+                    <!-- Título -->
                     <div class="oe_title">
+
                         <h1>
-                            <field name="secuencia" readonly="1" class="o_text_overflow"/>
+                            <field name="secuencia"
+                                   readonly="1"
+                                   class="o_text_overflow"/>
                         </h1>
+
                         <h2>
-                            <field name="display_name" readonly="1" class="o_text_overflow"/>
+                            <field name="display_name"
+                                   readonly="1"
+                                   class="o_text_overflow"/>
                         </h2>
+
                     </div>
 
-                    <!-- Badge de estado -->
+                    <!-- Indicador de estado -->
                     <div class="o_row">
-                        <field name="state" widget="badge" 
-                               decoration-info="state == 'pending'" 
-                               decoration-warning="state == 'reviewed'" 
+
+                        <field name="state"
+                               widget="badge"
+                               decoration-info="state == 'pending'"
+                               decoration-warning="state == 'reviewed'"
                                decoration-primary="state == 'approved'"
-                               decoration-success="state == 'processed'" 
+                               decoration-success="state == 'processed'"
                                decoration-danger="state == 'rejected'"/>
+
                     </div>
 
+                    <!-- Información general -->
                     <group>
+
                         <group string="Información del Equipo">
-                            <field name="equipment_id" options="{'no_create': True, 'no_edit': True}"/>
-                            <field name="partner_id" readonly="1"/>
-                            <field name="equipment_serie" readonly="1"/>
-                            <field name="equipment_location" readonly="1"/>
+
+                            <field name="equipment_id"
+                                   options="{'no_create': True, 'no_edit': True}"/>
+
+                            <field name="partner_id"
+                                   readonly="1"/>
+
+                            <field name="equipment_serie"
+                                   readonly="1"/>
+
+                            <field name="equipment_location"
+                                   readonly="1"/>
+
                         </group>
 
                         <group string="Información del Reporte">
+
                             <field name="submission_date"/>
-                            <field name="currency_id" column_invisible="1"/>
-                            <field name="estimated_total_amount" widget="monetary"/>
-                            <field name="official_counter_id" readonly="1" 
+
+                            <field name="currency_id"
+                                   invisible="1"/>
+
+                            <field name="estimated_total_amount"
+                                   widget="monetary"/>
+
+                            <field name="official_counter_id"
+                                   readonly="1"
                                    invisible="state != 'processed'"/>
+
                         </group>
+
                     </group>
 
+                    <!-- Datos del reportante y revisión -->
                     <group>
+
                         <group string="Datos del Reportante">
+
                             <field name="client_name"/>
-                            <field name="client_email" widget="email"/>
-                            <field name="client_phone" widget="phone"/>
+
+                            <field name="client_email"
+                                   widget="email"/>
+
+                            <field name="client_phone"
+                                   widget="phone"/>
+
                         </group>
 
-                        <group string="Revisión" invisible="state == 'pending'">
-                            <field name="reviewer_id" readonly="1"/>
-                            <field name="review_date" readonly="1"/>
+                        <group string="Revisión"
+                               invisible="state == 'pending'">
+
+                            <field name="reviewer_id"
+                                   readonly="1"/>
+
+                            <field name="review_date"
+                                   readonly="1"/>
+
                         </group>
+
                     </group>
 
-                    <!-- Contadores en una sección destacada -->
-                    <group string="📊 Contadores Reportados" class="oe_subtotal_footer">
+                    <!-- Contadores reportados -->
+                    <group string="📊 Contadores Reportados"
+                           class="oe_subtotal_footer">
+
                         <group>
-                            <group string="Contadores Anteriores (Referencia)" class="text-muted">
-                                <field name="previous_counter_bn" readonly="1" widget="integer"/>
-                                <field name="previous_counter_color" readonly="1" widget="integer"/>
+
+                            <group string="Contadores Anteriores (Referencia)"
+                                   class="text-muted">
+
+                                <field name="previous_counter_bn"
+                                       readonly="1"
+                                       widget="integer"/>
+
+                                <field name="previous_counter_color"
+                                       readonly="1"
+                                       widget="integer"/>
+
                             </group>
+
                         </group>
-                        
+
                         <group>
+
                             <group string="Contadores Actuales">
-                                <field name="counter_bn" widget="integer" readonly="state != 'pending'"/>
-                                <field name="counter_color" widget="integer" readonly="state != 'pending'"/>
+
+                                <field name="counter_bn"
+                                       widget="integer"
+                                       readonly="state != 'pending'"/>
+
+                                <field name="counter_color"
+                                       widget="integer"
+                                       readonly="state != 'pending'"/>
+
                             </group>
+
                         </group>
 
                         <group class="oe_subtotal_footer_separator">
-                            <group string="Copias del Período (Calculado)" class="text-primary">
-                                <field name="copies_bn_period" readonly="1" widget="integer"/>
-                                <field name="copies_color_period" readonly="1" widget="integer"/>
-                                <!-- Campo computed para mostrar el total -->
-                                <field name="total_copies_period" readonly="1" widget="integer" string="Total Copias"/>
+
+                            <group string="Copias del Período (Calculado)"
+                                   class="text-primary">
+
+                                <field name="copies_bn_period"
+                                       readonly="1"
+                                       widget="integer"/>
+
+                                <field name="copies_color_period"
+                                       readonly="1"
+                                       widget="integer"/>
+
+                                <field name="total_copies_period"
+                                       readonly="1"
+                                       widget="integer"
+                                       string="Total Copias"/>
+
                             </group>
+
                         </group>
+
                     </group>
 
                     <!-- Montos estimados -->
-                    <group string="💰 Estimación Financiera" class="oe_subtotal_footer">
-                        <field name="estimated_amount_bn" widget="monetary"/>
-                        <field name="estimated_amount_color" widget="monetary"/>
+                    <group string="💰 Estimación Financiera"
+                           class="oe_subtotal_footer">
+
+                        <field name="estimated_amount_bn"
+                               widget="monetary"/>
+
+                        <field name="estimated_amount_color"
+                               widget="monetary"/>
+
                         <div class="oe_subtotal_footer_separator oe_right">
-                            <field name="estimated_total_amount" widget="monetary" class="oe_subtotal_footer_separator"/>
+
+                            <field name="estimated_total_amount"
+                                   widget="monetary"
+                                   class="oe_subtotal_footer_separator"/>
+
                         </div>
+
                     </group>
 
-                    <!-- Notebook con pestañas -->
                     <notebook>
-                        <!-- Pestaña principal -->
-                        <page string="Observaciones del Cliente" name="client_notes">
+
+                        <!-- Observaciones del cliente -->
+                        <page string="Observaciones del Cliente"
+                              name="client_notes">
+
                             <group>
-                                <field name="notes" nolabel="1" 
+
+                                <field name="notes"
+                                       nolabel="1"
                                        placeholder="Observaciones del cliente sobre los contadores reportados..."
                                        readonly="state != 'pending'"/>
+
                             </group>
+
                         </page>
 
-                        <!-- Pestaña de evidencia -->
-                        <page string="Evidencia Fotográfica" name="photo_evidence">
+                        <!-- Evidencia fotográfica -->
+                        <page string="Evidencia Fotográfica"
+                              name="photo_evidence">
+
                             <group>
-                                <field name="counter_photo" widget="image" class="oe_avatar" 
+
+                                <field name="counter_photo"
+                                       widget="image"
+                                       class="oe_avatar"
                                        readonly="state != 'pending'"/>
-                                <field name="counter_photo_filename" readonly="1" 
+
+                                <field name="counter_photo_filename"
+                                       readonly="1"
                                        invisible="not counter_photo"/>
+
                             </group>
+
                         </page>
 
-                        <!-- Pestaña de revisión -->
-                        <page string="Notas de Revisión" name="review_notes" 
+                        <!-- Notas de revisión -->
+                        <page string="Notas de Revisión"
+                              name="review_notes"
                               invisible="state == 'pending'">
+
                             <group>
-                                <field name="review_notes" nolabel="1" 
+
+                                <field name="review_notes"
+                                       nolabel="1"
                                        placeholder="Notas del revisor sobre los contadores, discrepancias encontradas, acciones tomadas, etc."/>
+
                             </group>
+
                         </page>
+
                     </notebook>
+
                 </sheet>
 
-                <chatter />
-                
+                <chatter/>
+
             </form>
+
         </field>
     </record>
 
-    <!-- Vista Search -->
+    <!-- Vista de búsqueda -->
     <record id="view_client_counter_submission_search" model="ir.ui.view">
         <field name="name">client.counter.submission.search</field>
         <field name="model">client.counter.submission</field>
         <field name="arch" type="xml">
-            <search string="Buscar Contadores de Clientes">
-                <!-- Campos de búsqueda -->
-                <field name="secuencia" string="Número de Reporte"/>
-                <field name="equipment_id" string="Equipo"/>
-                <field name="equipment_serie" string="Serie"/>
-                <field name="partner_id" string="Cliente"/>
-                <field name="client_name" string="Reportante"/>
-                <field name="client_email" string="Email"/>
-                <field name="reviewer_id" string="Revisor"/>
 
-                <!-- Filtros predefinidos -->
-                <filter name="pending" string="Pendientes" 
+            <search string="Buscar Contadores de Clientes">
+
+                <!-- Campos de búsqueda -->
+                <field name="secuencia"
+                       string="Número de Reporte"/>
+
+                <field name="equipment_id"
+                       string="Equipo"/>
+
+                <field name="equipment_serie"
+                       string="Serie"/>
+
+                <field name="partner_id"
+                       string="Cliente"/>
+
+                <field name="client_name"
+                       string="Reportante"/>
+
+                <field name="client_email"
+                       string="Email"/>
+
+                <field name="reviewer_id"
+                       string="Revisor"/>
+
+                <!-- Filtros por estado -->
+                <filter name="pending"
+                        string="Pendientes"
                         domain="[('state', '=', 'pending')]"/>
-                <filter name="reviewed" string="Revisados" 
+
+                <filter name="reviewed"
+                        string="Revisados"
                         domain="[('state', '=', 'reviewed')]"/>
-                <filter name="approved" string="Aprobados" 
+
+                <filter name="approved"
+                        string="Aprobados"
                         domain="[('state', '=', 'approved')]"/>
-                <filter name="processed" string="Procesados" 
+
+                <filter name="processed"
+                        string="Procesados"
                         domain="[('state', '=', 'processed')]"/>
-                <filter name="rejected" string="Rechazados" 
+
+                <filter name="rejected"
+                        string="Rechazados"
                         domain="[('state', '=', 'rejected')]"/>
 
                 <separator/>
-                
-                <filter name="high_volume" string="Alto Volumen" 
+
+                <!-- Filtros adicionales -->
+                <filter name="high_volume"
+                        string="Alto Volumen"
                         domain="['|', ('copies_bn_period', '>', 10000), ('copies_color_period', '>', 5000)]"/>
-                <filter name="with_photo" string="Con Foto" 
+
+                <filter name="with_photo"
+                        string="Con Foto"
                         domain="[('counter_photo', '!=', False)]"/>
-                <filter name="my_reviews" string="Mis Revisiones" 
+
+                <filter name="my_reviews"
+                        string="Mis Revisiones"
                         domain="[('reviewer_id', '=', uid)]"/>
-                <filter name="pending_processing" string="Listos para Procesar" 
+
+                <filter name="pending_processing"
+                        string="Listos para Procesar"
                         domain="[('state', '=', 'approved')]"/>
 
                 <separator/>
 
-                <!-- Filtros de fecha corregidos para Odoo 18 -->
-                <filter name="today" string="Hoy" 
-                        domain="[('submission_date', '=', context_today())]"/>
-                <filter name="this_week" string="Esta Semana" 
-                        domain="[('submission_date', '>=', (context_today() - datetime.timedelta(days=context_today().weekday())).strftime('%%Y-%%m-%%d')),
-                                ('submission_date', '&lt;=', (context_today() + datetime.timedelta(days=6-context_today().weekday())).strftime('%%Y-%%m-%%d'))]"/>
-                <filter name="this_month" string="Este Mes" 
-                        domain="[('submission_date', '>=', context_today().strftime('%%Y-%%m-01')),
-                                ('submission_date', '&lt;=', (context_today().replace(day=28) + datetime.timedelta(days=4)).replace(day=1) - datetime.timedelta(days=1))]"/>
-                <filter name="last_30_days" string="Últimos 30 días" 
-                        domain="[('submission_date', '>=', (context_today() - datetime.timedelta(days=30)).strftime('%%Y-%%m-%%d'))]"/>
+                <!-- Filtros por fecha -->
+                <filter name="today"
+                        string="Hoy"
+                        domain="[
+                            ('submission_date', '=', context_today())
+                        ]"/>
 
-                
+                <filter name="this_week"
+                        string="Esta Semana"
+                        domain="[
+                            ('submission_date', '>=', (context_today() - datetime.timedelta(days=context_today().weekday())).strftime('%Y-%m-%d')),
+                            ('submission_date', '&lt;=', (context_today() + datetime.timedelta(days=6-context_today().weekday())).strftime('%Y-%m-%d'))
+                        ]"/>
+
+                <filter name="this_month"
+                        string="Este Mes"
+                        domain="[
+                            ('submission_date', '>=', context_today().strftime('%Y-%m-01')),
+                            ('submission_date', '&lt;=', ((context_today().replace(day=28) + datetime.timedelta(days=4)).replace(day=1) - datetime.timedelta(days=1)).strftime('%Y-%m-%d'))
+                        ]"/>
+
+                <filter name="last_30_days"
+                        string="Últimos 30 días"
+                        domain="[
+                            ('submission_date', '>=', (context_today() - datetime.timedelta(days=30)).strftime('%Y-%m-%d'))
+                        ]"/>
+
             </search>
+
         </field>
     </record>
 
-    <!-- Vista Kanban -->
+    <!-- Vista Kanban compatible con Odoo 20 -->
     <record id="view_client_counter_submission_kanban" model="ir.ui.view">
-    <field name="name">client.counter.submission.kanban</field>
-    <field name="model">client.counter.submission</field>
-    <field name="arch" type="xml">
-        <kanban default_group_by="state" class="o_kanban_small_column" create="1" quick_create="0">
-            <!-- Declarar todos los campos utilizados en la card -->
-            <field name="id"/>
-            <field name="secuencia"/>
-            <field name="equipment_id"/>
-            <field name="partner_id"/>
-            <field name="client_name"/>
-            <field name="counter_bn"/>
-            <field name="counter_color"/>
-            <field name="copies_bn_period"/>
-            <field name="copies_color_period"/>
-            <field name="estimated_total_amount"/>
-            <field name="state"/>
-            <field name="reviewer_id"/>
-            <field name="submission_date"/>
-            <field name="display_name"/>
-            <field name="currency_id"/>
+        <field name="name">client.counter.submission.kanban</field>
+        <field name="model">client.counter.submission</field>
+        <field name="arch" type="xml">
 
-            <templates>
-                <!-- OBLIGATORIO en 17/18 -->
-                <t t-name="card">
-                    <div class="o_kanban_record o_kanban_global_click">
+            <kanban default_group_by="state"
+                    class="o_kanban_small_column"
+                    create="1"
+                    quick_create="0">
+
+                <!-- Campos utilizados en las tarjetas -->
+                <field name="secuencia"/>
+                <field name="equipment_id"/>
+                <field name="partner_id"/>
+                <field name="client_name"/>
+                <field name="counter_bn"/>
+                <field name="counter_color"/>
+                <field name="copies_bn_period"/>
+                <field name="copies_color_period"/>
+                <field name="estimated_total_amount"/>
+                <field name="state"/>
+                <field name="reviewer_id"/>
+                <field name="submission_date"/>
+                <field name="display_name"/>
+                <field name="currency_id"/>
+
+                <templates>
+
+                    <!-- Menú nativo de acciones -->
+                    <t t-name="menu">
+
+                        <!-- Revisar -->
+                        <a t-if="record.state.raw_value === 'pending'"
+                           name="action_review"
+                           type="object"
+                           role="menuitem"
+                           class="dropdown-item">
+
+                            <i class="fa fa-eye me-2"/>
+                            Revisar
+
+                        </a>
+
+                        <!-- Aprobar -->
+                        <a t-if="record.state.raw_value === 'pending' || record.state.raw_value === 'reviewed'"
+                           name="action_approve"
+                           type="object"
+                           role="menuitem"
+                           class="dropdown-item">
+
+                            <i class="fa fa-check me-2"/>
+                            Aprobar
+
+                        </a>
+
+                        <!-- Procesar contador oficial -->
+                        <a t-if="record.state.raw_value === 'approved'"
+                           name="action_process_to_official"
+                           type="object"
+                           role="menuitem"
+                           class="dropdown-item">
+
+                            <i class="fa fa-cogs me-2"/>
+                            Procesar
+
+                        </a>
+
+                        <!-- Rechazar -->
+                        <a t-if="record.state.raw_value === 'pending' || record.state.raw_value === 'reviewed'"
+                           name="action_reject"
+                           type="object"
+                           role="menuitem"
+                           class="dropdown-item">
+
+                            <i class="fa fa-times me-2"/>
+                            Rechazar
+
+                        </a>
+
+                    </t>
+
+                    <!-- Tarjeta principal -->
+                    <t t-name="card">
+
                         <div class="o_kanban_content">
-                            <!-- Header -->
+
+                            <!-- Encabezado -->
                             <div class="o_kanban_record_top d-flex justify-content-between align-items-start">
+
                                 <div class="o_kanban_record_headings">
+
                                     <strong class="o_kanban_record_title">
-                                        <t t-esc="record.secuencia.value"/>
+
+                                        <field name="secuencia"/>
+
                                     </strong>
+
                                     <br/>
+
                                     <small class="o_kanban_record_subtitle text-muted">
-                                        <t t-if="record.equipment_id.value">
-                                            <t t-esc="record.equipment_id.value"/>
+
+                                        <t t-if="record.equipment_id.raw_value">
+
+                                            <field name="equipment_id"/>
+
                                         </t>
-                                        <t t-else="">Sin equipo</t>
+
+                                        <t t-else="">
+                                            Sin equipo
+                                        </t>
+
                                     </small>
+
                                 </div>
+
+                                <!-- Importe estimado -->
                                 <div class="o_kanban_record_title">
-                                    <!-- Usa widget monetary para formato correcto segun currency_id -->
-                                    <field name="estimated_total_amount" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+
+                                    <field name="estimated_total_amount"
+                                           widget="monetary"
+                                           options="{'currency_field': 'currency_id'}"/>
+
                                 </div>
+
                             </div>
 
-                            <!-- Cuerpo -->
+                            <!-- Cuerpo de la tarjeta -->
                             <div class="o_kanban_record_body mt-2">
+
                                 <div class="o_kanban_tags">
+
+                                    <!-- Cliente -->
                                     <div>
+
                                         <i class="fa fa-building-o"/>
-                                        <t t-if="record.partner_id.value">
-                                            <t t-esc="record.partner_id.value"/>
+
+                                        <t t-if="record.partner_id.raw_value">
+
+                                            <field name="partner_id"/>
+
                                         </t>
-                                        <t t-else="">Sin cliente</t>
+
+                                        <t t-else="">
+                                            Sin cliente
+                                        </t>
+
                                     </div>
+
+                                    <!-- Reportante -->
                                     <div class="mt-1">
+
                                         <i class="fa fa-user"/>
-                                        <t t-esc="record.client_name.value or '—'"/>
+
+                                        <t t-if="record.client_name.raw_value">
+
+                                            <field name="client_name"/>
+
+                                        </t>
+
+                                        <t t-else="">
+                                            —
+                                        </t>
+
                                     </div>
+
                                 </div>
 
-                                <!-- Contadores -->
+                                <!-- Contadores reportados -->
                                 <div class="mt-3">
+
                                     <div class="row text-center">
+
+                                        <!-- Contador blanco y negro -->
                                         <div class="col-6">
+
                                             <div class="border rounded p-2">
-                                                <small class="text-muted d-block">B/N</small>
-                                                <!-- Usa <field/> para formato de números -->
-                                                <strong><field name="counter_bn"/></strong>
+
+                                                <small class="text-muted d-block">
+                                                    B/N
+                                                </small>
+
+                                                <strong>
+
+                                                    <field name="counter_bn"/>
+
+                                                </strong>
+
                                                 <small class="text-success d-block">
+
                                                     +<field name="copies_bn_period"/>
+
                                                 </small>
+
                                             </div>
+
                                         </div>
+
+                                        <!-- Contador color -->
                                         <div class="col-6">
+
                                             <div class="border rounded p-2">
-                                                <small class="text-muted d-block">Color</small>
-                                                <strong><field name="counter_color"/></strong>
-                                                <small class="text-warning d-block">
-                                                    +<field name="copies_color_period"/>
+
+                                                <small class="text-muted d-block">
+                                                    Color
                                                 </small>
+
+                                                <strong>
+
+                                                    <field name="counter_color"/>
+
+                                                </strong>
+
+                                                <small class="text-warning d-block">
+
+                                                    +<field name="copies_color_period"/>
+
+                                                </small>
+
                                             </div>
+
                                         </div>
+
                                     </div>
+
                                 </div>
+
                             </div>
 
-                            <!-- Footer -->
+                            <!-- Pie de tarjeta -->
                             <div class="o_kanban_record_bottom d-flex justify-content-between align-items-center mt-2">
+
+                                <!-- Usuario revisor -->
                                 <div class="o_kanban_avatar">
-                                    <t t-if="record.reviewer_id.value">
-                                        <field name="reviewer_id" widget="many2one_avatar_user"/>
+
+                                    <t t-if="record.reviewer_id.raw_value">
+
+                                        <field name="reviewer_id"
+                                               widget="many2one_avatar_user"/>
+
                                     </t>
+
                                 </div>
+
+                                <!-- Fecha del reporte -->
                                 <div class="text-muted">
-                                    <!-- Muestra fecha con widget (elige el que prefieras) -->
-                                    <field name="submission_date" widget="relative"/>
+
+                                    <field name="submission_date"
+                                           widget="relative"/>
+
                                 </div>
+
                             </div>
+
                         </div>
 
-                        <!-- Dropdown de acciones -->
-                        <div class="oe_kanban_action_dropdown">
-                            <div class="dropdown">
-                                <a class="dropdown-toggle o-no-caret btn" data-bs-toggle="dropdown" href="#" role="button" aria-label="Dropdown menu" title="Dropdown menu">
-                                    <span class="fa fa-ellipsis-v"/>
-                                </a>
-                                <div class="dropdown-menu" role="menu">
-                                    <t t-if="record.state.raw_value == 'pending'">
-                                        <a name="action_review" type="object" role="menuitem" class="dropdown-item">Revisar</a>
-                                        <a name="action_approve" type="object" role="menuitem" class="dropdown-item">Aprobar</a>
-                                    </t>
-                                    <t t-if="record.state.raw_value == 'reviewed'">
-                                        <a name="action_approve" type="object" role="menuitem" class="dropdown-item">Aprobar</a>
-                                    </t>
-                                    <t t-if="record.state.raw_value == 'approved'">
-                                        <a name="action_process_to_official" type="object" role="menuitem" class="dropdown-item">Procesar</a>
-                                    </t>
-                                    <t t-if="record.state.raw_value == 'pending' or record.state.raw_value == 'reviewed'">
-                                        <a name="action_reject" type="object" role="menuitem" class="dropdown-item">Rechazar</a>
-                                    </t>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </t>
-            </templates>
-        </kanban>
-    </field>
-</record>
+                    </t>
 
+                </templates>
 
+            </kanban>
 
-  
+        </field>
+    </record>
 
 </odoo>
