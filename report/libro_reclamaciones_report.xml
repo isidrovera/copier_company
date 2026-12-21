@@ -2,40 +2,39 @@
 
 <odoo>
 
-    <!-- ========================================================= -->
-    <!-- FORMATO DE PAPEL                                          -->
-    <!-- ========================================================= -->
+    <!-- ===================================================== -->
+    <!-- FORMATO DE PAPEL                                      -->
+    <!-- ===================================================== -->
 
     <record id="paperformat_libro_reclamaciones" model="report.paperformat">
-    <field name="name">Libro de Reclamaciones</field>
-    <field name="format">A4</field>
-    <field name="orientation">Portrait</field>
-    <field name="margin_top">7</field>
-    <field name="margin_bottom">8</field>
-    <field name="margin_left">8</field>
-    <field name="margin_right">8</field>
-    <field name="header_line" eval="False"/>
-    <field name="header_spacing">0</field>
-    <field name="dpi">90</field>
-</record>
+        <field name="name">Libro de Reclamaciones</field>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">7</field>
+        <field name="margin_bottom">8</field>
+        <field name="margin_left">8</field>
+        <field name="margin_right">8</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">0</field>
+        <field name="dpi">90</field>
+    </record>
 
-    <!-- ========================================================= -->
-    <!-- ACCIÓN DEL REPORTE                                        -->
-    <!-- ========================================================= -->
+    <!-- ===================================================== -->
+    <!-- ACCIÓN DEL REPORTE - ODOO 20                          -->
+    <!-- ===================================================== -->
 
     <record id="action_report_libro_reclamaciones" model="ir.actions.report">
-    <field name="name">Hoja de Reclamación</field>
-    <field name="model">libro.reclamaciones</field>
-    <field name="report_type">qweb-pdf</field>
-    <field name="report_name">copier_company.report_libro_reclamaciones</field>
-    <field name="report_file">copier_company.report_libro_reclamaciones</field>
-    <field name="paperformat_id" ref="copier_company.paperformat_libro_reclamaciones"/>
-    <field name="print_report_name">'Hoja de Reclamacion - %s' % (object.name or '')</field>
-</record>
+        <field name="name">Hoja de Reclamación</field>
+        <field name="model">libro.reclamaciones</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">copier_company.report_libro_reclamaciones</field>
+        <field name="paperformat_id" ref="copier_company.paperformat_libro_reclamaciones"/>
+        <field name="print_report_name">'Hoja de Reclamacion - %s' % (object.name or '')</field>
+    </record>
 
-    <!-- ========================================================= -->
-    <!-- TEMPLATE QWEB                                             -->
-    <!-- ========================================================= -->
+    <!-- ===================================================== -->
+    <!-- TEMPLATE QWEB                                         -->
+    <!-- ===================================================== -->
 
     <template id="report_libro_reclamaciones">
 
@@ -45,9 +44,7 @@
 
                 <style>
 
-                    /* =================================================
-                       BASE
-                    ================================================= */
+                    /* BASE */
 
                     .lr-page {
                         font-family: Arial, Helvetica, sans-serif;
@@ -66,10 +63,7 @@
                         padding: 0;
                     }
 
-
-                    /* =================================================
-                       CABECERA
-                    ================================================= */
+                    /* CABECERA */
 
                     .lr-header {
                         width: 100%;
@@ -137,10 +131,7 @@
                         margin-top: 1px;
                     }
 
-
-                    /* =================================================
-                       PROVEEDOR
-                    ================================================= */
+                    /* PROVEEDOR */
 
                     .lr-provider {
                         width: 100%;
@@ -170,10 +161,7 @@
                         margin-top: 1px;
                     }
 
-
-                    /* =================================================
-                       SECCIONES
-                    ================================================= */
+                    /* SECCIONES */
 
                     .lr-section {
                         margin-bottom: 7px;
@@ -190,10 +178,7 @@
                         margin-bottom: 4px;
                     }
 
-
-                    /* =================================================
-                       TABLAS
-                    ================================================= */
+                    /* TABLAS */
 
                     .lr-table {
                         width: 100%;
@@ -238,10 +223,7 @@
                         text-align: right;
                     }
 
-
-                    /* =================================================
-                       SELECCIONES
-                    ================================================= */
+                    /* SELECCIONES */
 
                     .lr-option {
                         display: inline-block;
@@ -267,10 +249,7 @@
                         border-color: #172b4d;
                     }
 
-
-                    /* =================================================
-                       FIRMA
-                    ================================================= */
+                    /* FIRMA */
 
                     .lr-signature-table {
                         width: 100%;
@@ -310,10 +289,7 @@
                         color: #475467;
                     }
 
-
-                    /* =================================================
-                       ESTADO RESPUESTA
-                    ================================================= */
+                    /* ESTADO RESPUESTA */
 
                     .lr-response-empty {
                         color: #98a2b3;
@@ -324,10 +300,7 @@
                         font-weight: 700;
                     }
 
-
-                    /* =================================================
-                       LEGALES
-                    ================================================= */
+                    /* LEGALES */
 
                     .lr-legal {
                         border: 1px solid #d8dee7;
@@ -351,10 +324,7 @@
                         color: #172033;
                     }
 
-
-                    /* =================================================
-                       PIE
-                    ================================================= */
+                    /* PIE */
 
                     .lr-footer {
                         width: 100%;
@@ -372,23 +342,17 @@
 
                 </style>
 
+                <!-- DOCUMENTOS -->
 
-                <!-- ================================================= -->
-                <!-- DOCUMENTOS                                       -->
-                <!-- ================================================= -->
-
-                <t t-foreach="docs"
-                   t-as="o">
+                <t t-foreach="docs" t-as="o">
 
                     <div class="page lr-page">
 
-
-                        <!-- ========================================= -->
-                        <!-- CABECERA                                  -->
-                        <!-- ========================================= -->
+                        <!-- ================================= -->
+                        <!-- CABECERA                          -->
+                        <!-- ================================= -->
 
                         <table class="lr-header">
-
                             <tr>
 
                                 <td class="lr-header-logo">
@@ -402,7 +366,6 @@
 
                                 </td>
 
-
                                 <td class="lr-header-title">
 
                                     <div class="lr-main-title">
@@ -414,7 +377,6 @@
                                     </div>
 
                                 </td>
-
 
                                 <td class="lr-header-number">
 
@@ -428,17 +390,15 @@
                                             <t t-esc="o.name or ''"/>
                                         </div>
 
-                                        <div style="
-                                            font-size:7.5px;
-                                            margin-top:3px;
-                                            color:#667085;
-                                        ">
+                                        <div style="font-size:7.5px;margin-top:3px;color:#667085;">
 
                                             Fecha:
 
                                             <t t-if="o.fecha_reclamo_date">
+
                                                 <span t-field="o.fecha_reclamo_date"
                                                       t-options='{"widget": "date", "format": "dd/MM/yyyy"}'/>
+
                                             </t>
 
                                         </div>
@@ -448,16 +408,13 @@
                                 </td>
 
                             </tr>
-
                         </table>
 
-
-                        <!-- ========================================= -->
-                        <!-- PROVEEDOR                                 -->
-                        <!-- ========================================= -->
+                        <!-- ================================= -->
+                        <!-- PROVEEDOR                         -->
+                        <!-- ================================= -->
 
                         <table class="lr-provider">
-
                             <tr>
 
                                 <td style="width:36%;">
@@ -472,7 +429,6 @@
 
                                 </td>
 
-
                                 <td style="width:19%;">
 
                                     <div class="lr-provider-label">
@@ -484,7 +440,6 @@
                                     </div>
 
                                 </td>
-
 
                                 <td style="width:45%;">
 
@@ -499,13 +454,11 @@
                                 </td>
 
                             </tr>
-
                         </table>
 
-
-                        <!-- ========================================= -->
-                        <!-- 1. CONSUMIDOR                             -->
-                        <!-- ========================================= -->
+                        <!-- ================================= -->
+                        <!-- 1. CONSUMIDOR                     -->
+                        <!-- ================================= -->
 
                         <div class="lr-section">
 
@@ -521,15 +474,11 @@
                                         NOMBRE
                                     </td>
 
-                                    <td class="lr-value"
-                                        colspan="3">
-
+                                    <td class="lr-value" colspan="3">
                                         <t t-esc="o.nombre_consumidor or ''"/>
-
                                     </td>
 
                                 </tr>
-
 
                                 <tr>
 
@@ -557,7 +506,6 @@
 
                                     </td>
 
-
                                     <td class="lr-label">
                                         TELÉFONO
                                     </td>
@@ -568,22 +516,17 @@
 
                                 </tr>
 
-
                                 <tr>
 
                                     <td class="lr-label">
                                         DOMICILIO
                                     </td>
 
-                                    <td class="lr-value"
-                                        colspan="3">
-
+                                    <td class="lr-value" colspan="3">
                                         <t t-esc="o.domicilio_consumidor or ''"/>
-
                                     </td>
 
                                 </tr>
-
 
                                 <tr>
 
@@ -591,15 +534,11 @@
                                         E-MAIL
                                     </td>
 
-                                    <td class="lr-value"
-                                        colspan="3">
-
+                                    <td class="lr-value" colspan="3">
                                         <t t-esc="o.email or ''"/>
-
                                     </td>
 
                                 </tr>
-
 
                                 <tr t-if="o.es_menor_edad">
 
@@ -607,8 +546,7 @@
                                         MENOR DE EDAD
                                     </td>
 
-                                    <td class="lr-value"
-                                        colspan="3">
+                                    <td class="lr-value" colspan="3">
 
                                         Padre, madre o apoderado:
 
@@ -624,10 +562,9 @@
 
                         </div>
 
-
-                        <!-- ========================================= -->
-                        <!-- 2. BIEN CONTRATADO                        -->
-                        <!-- ========================================= -->
+                        <!-- ================================= -->
+                        <!-- 2. BIEN CONTRATADO                -->
+                        <!-- ================================= -->
 
                         <div class="lr-section">
 
@@ -643,8 +580,7 @@
                                         TIPO
                                     </td>
 
-                                    <td class="lr-value"
-                                        style="width:30%;">
+                                    <td class="lr-value" style="width:30%;">
 
                                         <span class="lr-option">
 
@@ -659,7 +595,6 @@
                                             PRODUCTO
 
                                         </span>
-
 
                                         <span class="lr-option">
 
@@ -677,14 +612,11 @@
 
                                     </td>
 
-
-                                    <td class="lr-label"
-                                        style="width:20%;">
+                                    <td class="lr-label" style="width:20%;">
                                         MONTO RECLAMADO
                                     </td>
 
-                                    <td class="lr-value lr-right"
-                                        style="width:28%;">
+                                    <td class="lr-value lr-right" style="width:28%;">
 
                                         <t t-if="o.monto_reclamado">
 
@@ -704,15 +636,13 @@
 
                                 </tr>
 
-
                                 <tr t-if="o.numero_documento_comercial">
 
                                     <td class="lr-label">
                                         DOCUMENTO
                                     </td>
 
-                                    <td class="lr-value"
-                                        colspan="3">
+                                    <td class="lr-value" colspan="3">
 
                                         Pedido / Factura / Cotización:
 
@@ -724,15 +654,13 @@
 
                                 </tr>
 
-
                                 <tr>
 
                                     <td class="lr-label">
                                         DESCRIPCIÓN
                                     </td>
 
-                                    <td class="lr-value lr-value-big lr-text-pre"
-                                        colspan="3">
+                                    <td class="lr-value lr-value-big lr-text-pre" colspan="3">
 
                                         <t t-esc="o.descripcion_bien or ''"/>
 
@@ -744,10 +672,9 @@
 
                         </div>
 
-
-                        <!-- ========================================= -->
-                        <!-- 3. RECLAMACIÓN                            -->
-                        <!-- ========================================= -->
+                        <!-- ================================= -->
+                        <!-- 3. RECLAMACIÓN                    -->
+                        <!-- ================================= -->
 
                         <div class="lr-section">
 
@@ -763,8 +690,7 @@
                                         TIPO
                                     </td>
 
-                                    <td class="lr-value"
-                                        colspan="3">
+                                    <td class="lr-value" colspan="3">
 
                                         <span class="lr-option">
 
@@ -779,7 +705,6 @@
                                             RECLAMO
 
                                         </span>
-
 
                                         <span class="lr-option">
 
@@ -799,15 +724,13 @@
 
                                 </tr>
 
-
                                 <tr>
 
                                     <td class="lr-label">
                                         DETALLE
                                     </td>
 
-                                    <td class="lr-value lr-value-big lr-text-pre"
-                                        colspan="3">
+                                    <td class="lr-value lr-value-big lr-text-pre" colspan="3">
 
                                         <t t-esc="o.detalle or ''"/>
 
@@ -815,15 +738,13 @@
 
                                 </tr>
 
-
                                 <tr>
 
                                     <td class="lr-label">
                                         PEDIDO
                                     </td>
 
-                                    <td class="lr-value lr-value-big lr-text-pre"
-                                        colspan="3">
+                                    <td class="lr-value lr-value-big lr-text-pre" colspan="3">
 
                                         <t t-esc="o.pedido_consumidor or ''"/>
 
@@ -833,13 +754,9 @@
 
                             </table>
 
-
-                            <!-- ===================================== -->
-                            <!-- FIRMA CONSUMIDOR                      -->
-                            <!-- ===================================== -->
+                            <!-- FIRMA CONSUMIDOR -->
 
                             <table class="lr-signature-table">
-
                                 <tr>
 
                                     <td>
@@ -865,43 +782,27 @@
 
                                     </td>
 
-
                                     <td>
 
-                                        <div style="
-                                            height:72px;
-                                            display:table;
-                                            width:100%;
-                                        ">
+                                        <div style="height:72px;display:table;width:100%;">
 
-                                            <div style="
-                                                display:table-cell;
-                                                vertical-align:middle;
-                                                text-align:left;
-                                                padding-left:12px;
-                                            ">
+                                            <div style="display:table-cell;vertical-align:middle;text-align:left;padding-left:12px;">
 
-                                                <div style="
-                                                    font-size:8px;
-                                                    color:#667085;
-                                                ">
+                                                <div style="font-size:8px;color:#667085;">
                                                     Consumidor
                                                 </div>
 
-                                                <div style="
-                                                    font-size:9px;
-                                                    font-weight:700;
-                                                ">
+                                                <div style="font-size:9px;font-weight:700;">
+
                                                     <t t-esc="o.nombre_consumidor or ''"/>
+
                                                 </div>
 
-                                                <div style="
-                                                    font-size:8px;
-                                                    color:#667085;
-                                                    margin-top:3px;
-                                                ">
+                                                <div style="font-size:8px;color:#667085;margin-top:3px;">
+
                                                     Documento:
                                                     <t t-esc="o.numero_documento or ''"/>
+
                                                 </div>
 
                                             </div>
@@ -911,15 +812,13 @@
                                     </td>
 
                                 </tr>
-
                             </table>
 
                         </div>
 
-
-                        <!-- ========================================= -->
-                        <!-- 4. RESPUESTA PROVEEDOR                    -->
-                        <!-- ========================================= -->
+                        <!-- ================================= -->
+                        <!-- 4. RESPUESTA DEL PROVEEDOR        -->
+                        <!-- ================================= -->
 
                         <div class="lr-section">
 
@@ -935,8 +834,7 @@
                                         OBSERVACIONES
                                     </td>
 
-                                    <td class="lr-value lr-value-big"
-                                        colspan="3">
+                                    <td class="lr-value lr-value-big" colspan="3">
 
                                         <t t-if="o.observaciones_proveedor">
 
@@ -956,15 +854,13 @@
 
                                 </tr>
 
-
                                 <tr>
 
                                     <td class="lr-label">
                                         ACCIONES ADOPTADAS
                                     </td>
 
-                                    <td class="lr-value lr-value-big"
-                                        colspan="3">
+                                    <td class="lr-value lr-value-big" colspan="3">
 
                                         <t t-if="o.acciones_adoptadas">
 
@@ -984,22 +880,19 @@
 
                                 </tr>
 
-
                                 <tr t-if="o.respuesta">
 
                                     <td class="lr-label">
                                         RESPUESTA
                                     </td>
 
-                                    <td class="lr-value lr-value-big"
-                                        colspan="3">
+                                    <td class="lr-value lr-value-big" colspan="3">
 
                                         <span t-field="o.respuesta"/>
 
                                     </td>
 
                                 </tr>
-
 
                                 <tr>
 
@@ -1024,7 +917,6 @@
                                         </t>
 
                                     </td>
-
 
                                     <td class="lr-label">
                                         ESTADO
@@ -1062,15 +954,11 @@
 
                             </table>
 
-
-                            <!-- ===================================== -->
-                            <!-- FIRMA PROVEEDOR                       -->
-                            <!-- ===================================== -->
+                            <!-- FIRMA PROVEEDOR -->
 
                             <t t-if="o.firma_proveedor">
 
                                 <table class="lr-signature-table">
-
                                     <tr>
 
                                         <td>
@@ -1095,10 +983,7 @@
 
                                             <t t-if="o.usuario_respuesta_id">
 
-                                                <div style="
-                                                    font-size:7px;
-                                                    color:#667085;
-                                                ">
+                                                <div style="font-size:7px;color:#667085;">
 
                                                     <t t-esc="o.usuario_respuesta_id.name"/>
 
@@ -1109,17 +994,15 @@
                                         </td>
 
                                     </tr>
-
                                 </table>
 
                             </t>
 
                         </div>
 
-
-                        <!-- ========================================= -->
-                        <!-- TEXTO LEGAL                               -->
-                        <!-- ========================================= -->
+                        <!-- ================================= -->
+                        <!-- TEXTO LEGAL                       -->
+                        <!-- ================================= -->
 
                         <div class="lr-legal">
 
@@ -1161,15 +1044,13 @@
 
                         </div>
 
-
-                        <!-- ========================================= -->
-                        <!-- PIE                                       -->
-                        <!-- ========================================= -->
+                        <!-- ================================= -->
+                        <!-- PIE DEL DOCUMENTO                 -->
+                        <!-- ================================= -->
 
                         <div class="lr-footer">
 
                             <table class="lr-footer-table">
-
                                 <tr>
 
                                     <td style="width:60%;">
@@ -1182,10 +1063,7 @@
 
                                     </td>
 
-                                    <td style="
-                                        width:40%;
-                                        text-align:right;
-                                    ">
+                                    <td style="width:40%;text-align:right;">
 
                                         Página
                                         <span class="page"/>
@@ -1195,7 +1073,6 @@
                                     </td>
 
                                 </tr>
-
                             </table>
 
                         </div>

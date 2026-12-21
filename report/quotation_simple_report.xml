@@ -2,25 +2,36 @@
 <odoo>
     <data>
 
-        <!-- Acción del nuevo reporte simple -->
+        <!-- ============================================= -->
+        <!-- ACCIÓN DEL REPORTE - ODOO 20                  -->
+        <!-- ============================================= -->
+
         <record id="action_report_copier_quotation_simple" model="ir.actions.report">
+
             <field name="name">Cotización Simple Cliente</field>
             <field name="model">copier.quotation</field>
             <field name="report_type">qweb-pdf</field>
             <field name="report_name">copier_company.quotation_simple_view</field>
-            <field name="report_file">copier_company.quotation_simple_view</field>
             <field name="print_report_name">'Cotización Simple - %s' % object.name</field>
             <field name="binding_model_id" ref="model_copier_quotation"/>
             <field name="binding_type">report</field>
+
         </record>
 
-        <!-- Template del reporte simple -->
+        <!-- ============================================= -->
+        <!-- TEMPLATE DEL REPORTE                         -->
+        <!-- ============================================= -->
+
         <template id="quotation_simple_view">
+
             <t t-call="web.html_container">
+
                 <t t-foreach="docs" t-as="doc">
+
                     <t t-call="web.external_layout">
 
                         <style>
+
                             .simple-quote-page {
                                 font-family: Arial, sans-serif;
                                 font-size: 12px;
@@ -154,81 +165,151 @@
                                 border-top: 1px solid #111;
                                 margin-top: 55px;
                             }
+
                         </style>
 
                         <div class="simple-quote-page">
 
-                            <!-- Datos principales -->
+                            <!-- ================================= -->
+                            <!-- INFORMACIÓN GENERAL               -->
+                            <!-- ================================= -->
+
                             <table class="simple-info-table">
+
                                 <tr>
-                                    <td class="simple-label">Cotización N°:</td>
+
+                                    <td class="simple-label">
+                                        Cotización N°:
+                                    </td>
+
                                     <td>
                                         <t t-esc="doc.name"/>
                                     </td>
-                                    <td class="simple-label">Fecha:</td>
-                                    <td>
-                                        <t t-if="doc.fecha_cotizacion">
-                                            <t t-esc="doc.fecha_cotizacion.strftime('%d/%m/%Y')"/>
-                                        </t>
-                                        <t t-else="">-</t>
+
+                                    <td class="simple-label">
+                                        Fecha:
                                     </td>
+
+                                    <td>
+
+                                        <t t-if="doc.fecha_cotizacion">
+
+                                            <t t-esc="doc.fecha_cotizacion.strftime('%d/%m/%Y')"/>
+
+                                        </t>
+
+                                        <t t-else="">
+                                            -
+                                        </t>
+
+                                    </td>
+
                                 </tr>
 
                                 <tr>
-                                    <td class="simple-label">Cliente:</td>
+
+                                    <td class="simple-label">
+                                        Cliente:
+                                    </td>
+
                                     <td>
                                         <t t-esc="doc.cliente_id.name or '-'"/>
                                     </td>
-                                    <td class="simple-label">RUC/DNI:</td>
+
+                                    <td class="simple-label">
+                                        RUC/DNI:
+                                    </td>
+
                                     <td>
                                         <t t-esc="doc.identificacion or '-'"/>
                                     </td>
+
                                 </tr>
 
                                 <tr>
-                                    <td class="simple-label">Contacto:</td>
+
+                                    <td class="simple-label">
+                                        Contacto:
+                                    </td>
+
                                     <td>
                                         <t t-esc="doc.contacto or '-'"/>
                                     </td>
-                                    <td class="simple-label">Teléfono:</td>
+
+                                    <td class="simple-label">
+                                        Teléfono:
+                                    </td>
+
                                     <td>
                                         <t t-esc="doc.telefono or '-'"/>
                                     </td>
+
                                 </tr>
 
                                 <tr>
-                                    <td class="simple-label">Dirección:</td>
+
+                                    <td class="simple-label">
+                                        Dirección:
+                                    </td>
+
                                     <td colspan="3">
+
                                         <t t-esc="doc.direccion or doc.cliente_id.street or '-'"/>
+
                                     </td>
+
                                 </tr>
 
                                 <tr>
-                                    <td class="simple-label">Duración:</td>
-                                    <td>
-                                        <t t-if="doc.duracion_contrato_id">
-                                            <t t-esc="doc.duracion_contrato_id.name"/>
-                                        </t>
-                                        <t t-else="">-</t>
+
+                                    <td class="simple-label">
+                                        Duración:
                                     </td>
-                                    <td class="simple-label">Validez:</td>
+
+                                    <td>
+
+                                        <t t-if="doc.duracion_contrato_id">
+
+                                            <t t-esc="doc.duracion_contrato_id.name"/>
+
+                                        </t>
+
+                                        <t t-else="">
+                                            -
+                                        </t>
+
+                                    </td>
+
+                                    <td class="simple-label">
+                                        Validez:
+                                    </td>
+
                                     <td>
                                         <t t-esc="doc.validez_dias or 0"/> días
                                     </td>
+
                                 </tr>
+
                             </table>
 
-                            <!-- Líneas de equipos -->
+                            <!-- ================================= -->
+                            <!-- EQUIPOS COTIZADOS                 -->
+                            <!-- ================================= -->
+
                             <t t-foreach="doc.linea_equipos_ids" t-as="linea">
 
-                                <!-- Meses calculados directo desde duración del contrato -->
-                                <t t-set="duracion_nombre" t-value="doc.duracion_contrato_id.name if doc.duracion_contrato_id else ''"/>
+                                <!-- Duración del contrato -->
+
+                                <t t-set="duracion_nombre"
+                                   t-value="doc.duracion_contrato_id.name if doc.duracion_contrato_id else ''"/>
 
                                 <t t-set="meses_cotizacion"
                                    t-value="6 if duracion_nombre == '6 Meses'
                                             else 12 if duracion_nombre == '1 Año'
                                             else 24 if duracion_nombre == '2 Años'
                                             else 1"/>
+
+                                <!-- Cálculos originales -->
 
                                 <t t-set="precio_unitario"
                                    t-value="(linea.subtotal_linea / linea.cantidad) if linea.cantidad else 0.0"/>
@@ -242,194 +323,380 @@
                                 <t t-set="total_con_igv"
                                    t-value="parcial_sin_igv + igv_parcial"/>
 
+                                <!-- Título del equipo -->
+
                                 <div class="equipment-title">
+
                                     <t t-esc="linea.equipo_id.name"/>
+
                                     <t t-if="linea.cantidad">
+
                                         (Cantidad: <t t-esc="linea.cantidad"/>)
+
                                     </t>
+
                                 </div>
+
+                                <!-- Características del equipo -->
 
                                 <div class="equipment-subtitle">
+
                                     <strong>Marca:</strong>
+
                                     <t t-esc="linea.marca_id.name or ''"/>
+
                                     |
+
                                     <strong>Tipo:</strong>
+
                                     <t t-esc="dict(linea._fields['tipo_equipo'].selection).get(linea.tipo_equipo, '')"/>
+
                                     |
+
                                     <strong>Formato:</strong>
+
                                     <t t-esc="(linea.formato or '').upper()"/>
+
                                 </div>
 
-                                <!-- Tabla como la solicitó el cliente -->
+                                <!-- ================================= -->
+                                <!-- TABLA ECONÓMICA                   -->
+                                <!-- ================================= -->
+
                                 <table class="quote-table">
+
                                     <thead>
+
                                         <tr>
+
                                             <th>P.UNIT.</th>
+
                                             <th>CANTIDAD</th>
+
                                             <th>TIEMPO<br/>MESES</th>
+
                                             <th>PARCIAL</th>
+
                                         </tr>
+
                                     </thead>
 
                                     <tbody>
+
                                         <tr class="quote-empty-row">
+
                                             <td>&#160;</td>
                                             <td>&#160;</td>
                                             <td>&#160;</td>
                                             <td>&#160;</td>
+
                                         </tr>
 
+                                        <!-- Precio unitario, cantidad y tiempo -->
+
                                         <tr>
+
                                             <td class="money-cell">
-                                                <span class="money-symbol">S/</span>
+
+                                                <span class="money-symbol">
+                                                    S/
+                                                </span>
+
                                                 <span t-esc="'{:,.2f}'.format(precio_unitario or 0.0)"/>
+
                                             </td>
 
                                             <td class="text-right">
+
                                                 <span t-esc="'{:,.2f}'.format(linea.cantidad or 0.0)"/>
+
                                             </td>
 
                                             <td class="text-right">
+
                                                 <span t-esc="'{:,.2f}'.format(meses_cotizacion or 0.0)"/>
+
                                             </td>
 
                                             <td class="money-cell">
-                                                <span class="money-symbol">S/</span>
+
+                                                <span class="money-symbol">
+                                                    S/
+                                                </span>
+
                                                 <span t-esc="'{:,.2f}'.format(parcial_sin_igv or 0.0)"/>
+
                                             </td>
+
                                         </tr>
 
+                                        <!-- SUBTOTAL -->
+
                                         <tr>
+
                                             <td colspan="3" class="summary-label">
                                                 SUBTOTAL
                                             </td>
+
                                             <td class="money-cell">
-                                                <span class="money-symbol">S/</span>
+
+                                                <span class="money-symbol">
+                                                    S/
+                                                </span>
+
                                                 <span t-esc="'{:,.2f}'.format(parcial_sin_igv or 0.0)"/>
+
                                             </td>
+
                                         </tr>
 
+                                        <!-- IGV -->
+
                                         <tr>
+
                                             <td colspan="3" class="summary-label">
                                                 IGV
                                             </td>
+
                                             <td class="money-cell">
-                                                <span class="money-symbol">S/</span>
+
+                                                <span class="money-symbol">
+                                                    S/
+                                                </span>
+
                                                 <span t-esc="'{:,.2f}'.format(igv_parcial or 0.0)"/>
+
                                             </td>
+
                                         </tr>
 
+                                        <!-- TOTAL -->
+
                                         <tr class="total-row">
+
                                             <td colspan="3" class="summary-label">
                                                 TOTAL
                                             </td>
+
                                             <td class="money-cell">
-                                                <span class="money-symbol">S/</span>
+
+                                                <span class="money-symbol">
+                                                    S/
+                                                </span>
+
                                                 <span t-esc="'{:,.2f}'.format(total_con_igv or 0.0)"/>
+
                                             </td>
+
                                         </tr>
+
                                     </tbody>
+
                                 </table>
 
+                                <!-- Observaciones de la línea -->
+
                                 <t t-if="linea.observaciones">
+
                                     <p>
+
                                         <strong>Observaciones:</strong>
+
                                         <t t-esc="linea.observaciones"/>
+
                                     </p>
+
                                 </t>
 
                             </t>
 
-                            <!-- Condiciones -->
+                            <!-- ================================= -->
+                            <!-- CONDICIONES GENERALES             -->
+                            <!-- ================================= -->
+
                             <div class="section-title">
                                 Condiciones generales
                             </div>
 
                             <ul class="conditions-list">
-                                <li>Precios expresados en soles.</li>
-                                <li>Los importes no incluyen papel.</li>
-                                <li>Incluye instalación y capacitación del equipo.</li>
-                                <li>Incluye servicio técnico, insumos y repuestos, según condiciones del alquiler.</li>
+
                                 <li>
+                                    Precios expresados en soles.
+                                </li>
+
+                                <li>
+                                    Los importes no incluyen papel.
+                                </li>
+
+                                <li>
+                                    Incluye instalación y capacitación del equipo.
+                                </li>
+
+                                <li>
+                                    Incluye servicio técnico, insumos y repuestos,
+                                    según condiciones del alquiler.
+                                </li>
+
+                                <li>
+
                                     Validez de la cotización:
-                                    <strong><t t-esc="doc.validez_dias or 0"/> días</strong>
+
+                                    <strong>
+                                        <t t-esc="doc.validez_dias or 0"/> días
+                                    </strong>
+
                                     <t t-if="doc.fecha_vencimiento">
-                                        , hasta el <t t-esc="doc.fecha_vencimiento.strftime('%d/%m/%Y')"/>
+
+                                        , hasta el
+                                        <t t-esc="doc.fecha_vencimiento.strftime('%d/%m/%Y')"/>
+
                                     </t>.
+
                                 </li>
+
                                 <li>
-                                    Disponibilidad: <strong>5 días presentada la orden de compra</strong>.
+
+                                    Disponibilidad:
+
+                                    <strong>
+                                        5 días presentada la orden de compra
+                                    </strong>.
+
                                 </li>
+
                             </ul>
 
+                            <!-- ================================= -->
+                            <!-- OBSERVACIONES ADICIONALES          -->
+                            <!-- ================================= -->
+
                             <t t-if="doc.observaciones">
+
                                 <div class="section-title">
                                     Observaciones adicionales
                                 </div>
+
                                 <div>
-                                    <t t-raw="doc.observaciones"/>
+
+                                    <!-- Odoo 20: reemplazo de t-raw -->
+
+                                    <t t-out="doc.observaciones"/>
+
                                 </div>
+
                             </t>
 
-                            <!-- Información bancaria -->
+                            <!-- ================================= -->
+                            <!-- INFORMACIÓN DE PAGO               -->
+                            <!-- ================================= -->
+
                             <div class="section-title">
                                 Información de pago
                             </div>
 
                             <div class="bank-box">
+
                                 <table class="bank-table">
+
                                     <tr>
+
                                         <td style="width: 160px;">
                                             <strong>BCP</strong>
                                         </td>
+
                                         <td>
+
                                             Cuenta Corriente Soles:
-                                            <strong>191-2334609-0-07</strong><br/>
+
+                                            <strong>
+                                                191-2334609-0-07
+                                            </strong>
+
+                                            <br/>
+
                                             CCI:
-                                            <strong>002-19100233460900751</strong>
+
+                                            <strong>
+                                                002-19100233460900751
+                                            </strong>
+
                                         </td>
+
                                     </tr>
 
                                     <tr>
+
                                         <td>
                                             <strong>Banco de la Nación</strong>
                                         </td>
+
                                         <td>
+
                                             Cuenta de Detracción:
-                                            <strong>00802007582</strong>
+
+                                            <strong>
+                                                00802007582
+                                            </strong>
+
                                         </td>
+
                                     </tr>
 
                                     <tr>
+
                                         <td>
                                             <strong>Titular</strong>
                                         </td>
+
                                         <td>
                                             <strong>COPIER COMPANY SAC</strong>
                                         </td>
+
                                     </tr>
+
                                 </table>
+
                             </div>
 
-                            <!-- Firma -->
+                            <!-- ================================= -->
+                            <!-- FIRMA COMERCIAL                   -->
+                            <!-- ================================= -->
+
                             <div class="signature-box">
-                                <p>Sin otro particular, quedamos a su disposición para cualquier consulta.</p>
 
-                                <p style="margin-top: 22px;">Atentamente,</p>
-
-                                <div class="signature-line"></div>
                                 <p>
-                                    Ejecutivo Comercial<br/>
-                                    COPIER COMPANY SAC
+                                    Sin otro particular, quedamos a su
+                                    disposición para cualquier consulta.
                                 </p>
+
+                                <p style="margin-top: 22px;">
+                                    Atentamente,
+                                </p>
+
+                                <div class="signature-line"/>
+
+                                <p>
+
+                                    Ejecutivo Comercial
+
+                                    <br/>
+
+                                    COPIER COMPANY SAC
+
+                                </p>
+
                             </div>
 
                         </div>
 
                     </t>
+
                 </t>
+
             </t>
+
         </template>
 
     </data>
+
 </odoo>

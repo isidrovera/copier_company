@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
 
-    <!-- FORMATO DE PAPEL PARA PORTAL -->
+    <!-- ===================================================== -->
+    <!-- FORMATO DE PAPEL PARA PORTAL                          -->
+    <!-- ===================================================== -->
+
     <record id="paperformat_counter_portal" model="report.paperformat">
+
         <field name="name">Counter Portal Report</field>
         <field name="format">A4</field>
         <field name="orientation">Landscape</field>
@@ -13,44 +17,59 @@
         <field name="header_line" eval="False"/>
         <field name="header_spacing">10</field>
         <field name="dpi">90</field>
+
     </record>
 
-    <!-- ACCIÓN DE REPORTE SOLO PARA PORTAL -->
+    <!-- ===================================================== -->
+    <!-- ACCIÓN DEL REPORTE PARA PORTAL - ODOO 20              -->
+    <!-- ===================================================== -->
+
     <record id="action_report_counter_readings_portal" model="ir.actions.report">
+
         <field name="name">Historial de Lecturas (Portal)</field>
         <field name="model">copier.counter</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">copier_company.report_counter_readings_portal</field>
-        <field name="report_file">copier_company.report_counter_readings_portal</field>
         <field name="paperformat_id" ref="copier_company.paperformat_counter_portal"/>
+
         <field name="print_report_name">
             'Lecturas - %s - %s' % (object.maquina_id.name.name if object.maquina_id else '', time.strftime('%d-%m-%Y'))
         </field>
+
     </record>
 
-    <!-- TEMPLATE QWEB DEL REPORTE PORTAL -->
+    <!-- ===================================================== -->
+    <!-- TEMPLATE QWEB DEL REPORTE PORTAL                      -->
+    <!-- ===================================================== -->
+
     <template id="report_counter_readings_portal">
+
         <t t-name="copier_company.report_counter_readings_portal">
+
             <t t-call="web.basic_layout">
 
                 <style>
+
                     .cc-header-bar {
                         background: #e5f0ff;
                         border-radius: 4px;
                         padding: 10px 14px;
                         margin-bottom: 10px;
                     }
+
                     .cc-title {
                         font-size: 18px;
                         font-weight: 700;
                         color: #111827;
                         margin: 0;
                     }
+
                     .cc-subtitle {
                         font-size: 11px;
                         color: #6b7280;
                         margin: 2px 0 0 0;
                     }
+
                     .cc-info-box {
                         background-color: #f9fafb;
                         border-radius: 4px;
@@ -58,25 +77,31 @@
                         margin-bottom: 10px;
                         font-size: 11px;
                     }
+
                     .cc-info-label {
                         font-weight: 600;
                         color: #4b5563;
                     }
+
                     .cc-table-header {
                         background-color: #f3f4f6;
                         font-size: 10px;
                     }
+
                     .cc-table-cell {
                         font-size: 10px;
                         padding: 4px 3px !important;
                     }
+
                     .cc-table-cell-num {
                         text-align: right;
                         font-family: "Courier New", monospace;
                     }
+
                     .cc-table-cell-bold {
                         font-weight: 700;
                     }
+
                     .cc-state-badge {
                         font-size: 9px;
                         padding: 2px 6px;
@@ -84,6 +109,7 @@
                         border: 1px solid #e5e7eb;
                         text-transform: capitalize;
                     }
+
                     .cc-summary-box {
                         margin-top: 8px;
                         padding: 6px 10px;
@@ -91,6 +117,7 @@
                         border-radius: 4px;
                         font-size: 10px;
                     }
+
                     .cc-total-box {
                         margin-top: 10px;
                         padding: 8px 12px;
@@ -99,294 +126,583 @@
                         font-size: 11px;
                         font-weight: 700;
                     }
+
                     .cc-user-detail-box {
                         margin-top: 10px;
                         padding: 8px 12px;
                         background-color: #fff7ed;
                         border-radius: 4px;
                     }
+
                     .cc-footer {
                         font-size: 8px;
                         color: #9ca3af;
                         text-align: right;
                         margin-top: 4px;
                     }
+
                 </style>
 
-                <!-- Tomamos el primer registro como referencia -->
-                <t t-set="first" t-value="docs and docs[0] or False"/>
-                <t t-set="is_color" t-value="any(doc.maquina_id and doc.maquina_id.tipo == 'color' for doc in docs)"/>
+                <!-- ========================================= -->
+                <!-- VARIABLES DEL REPORTE                    -->
+                <!-- ========================================= -->
 
+                <t t-set="first"
+                   t-value="docs and docs[0] or False"/>
+
+                <t t-set="is_color"
+                   t-value="any(doc.maquina_id and doc.maquina_id.tipo == 'color' for doc in docs)"/>
+
+                <!-- RUC / DNI compatible con Odoo 20 -->
+
+                <t t-set="cliente_documento"
+                   t-value="first.env['copier.company']._get_cliente_documento(first.cliente_id)[1] if first and first.cliente_id else False"/>
 
                 <div class="page">
 
-                    <!-- ENCABEZADO -->
+                    <!-- ===================================== -->
+                    <!-- CABECERA CORPORATIVA                 -->
+                    <!-- ===================================== -->
+
                     <div class="cc-header-bar">
+
                         <div class="row">
+
                             <div class="col-6">
+
                                 <t t-if="company and company.logo">
+
                                     <img t-att-src="image_data_uri(company.logo)"
                                          style="max-height: 40px;"/>
+
                                 </t>
+
                             </div>
+
                             <div class="col-6 text-right">
-                                <p class="cc-title">Historial de Lecturas de Equipo</p>
+
+                                <p class="cc-title">
+                                    Historial de Lecturas de Equipo
+                                </p>
+
                                 <p class="cc-subtitle">
-                                    <t t-esc="company and company.name or ''"/> – 
+
+                                    <t t-esc="company and company.name or ''"/>
+
+                                    –
+
                                     <t t-esc="time.strftime('%d/%m/%Y')"/>
+
                                 </p>
+
                             </div>
+
                         </div>
+
                     </div>
 
-                    <!-- INFORMACIÓN GENERAL -->
+                    <!-- ===================================== -->
+                    <!-- INFORMACIÓN DEL CLIENTE Y EQUIPO      -->
+                    <!-- ===================================== -->
+
                     <div class="cc-info-box">
+
                         <div class="row">
+
                             <div class="col-6">
+
                                 <p>
-                                    <span class="cc-info-label">Cliente:</span>
+
+                                    <span class="cc-info-label">
+                                        Cliente:
+                                    </span>
+
                                     <t t-esc="first and first.cliente_id and first.cliente_id.name or ''"/>
+
                                 </p>
-                                <t t-if="first and first.cliente_id and first.cliente_id.vat">
+
+                                <!-- Documento nativo Odoo 20 -->
+
+                                <t t-if="cliente_documento">
+
                                     <p>
-                                        <span class="cc-info-label">RUC/DNI:</span>
-                                        <t t-esc="first.cliente_id.vat"/>
+
+                                        <span class="cc-info-label">
+                                            RUC/DNI:
+                                        </span>
+
+                                        <t t-esc="cliente_documento"/>
+
                                     </p>
+
                                 </t>
+
                                 <t t-if="first and first.ubicacion">
+
                                     <p>
-                                        <span class="cc-info-label">Ubicación:</span>
+
+                                        <span class="cc-info-label">
+                                            Ubicación:
+                                        </span>
+
                                         <t t-esc="first.ubicacion"/>
+
                                     </p>
+
                                 </t>
+
                             </div>
+
                             <div class="col-6">
+
                                 <p>
-                                    <span class="cc-info-label">Equipo:</span>
+
+                                    <span class="cc-info-label">
+                                        Equipo:
+                                    </span>
+
                                     <t t-esc="first and first.maquina_id and first.maquina_id.name and first.maquina_id.name.name or ''"/>
+
                                 </p>
+
                                 <p>
-                                    <span class="cc-info-label">Serie:</span>
+
+                                    <span class="cc-info-label">
+                                        Serie:
+                                    </span>
+
                                     <t t-esc="first and first.maquina_id and first.maquina_id.serie_id or ''"/>
+
                                 </p>
+
                                 <p>
-                                    <span class="cc-info-label">Tipo:</span>
+
+                                    <span class="cc-info-label">
+                                        Tipo:
+                                    </span>
+
                                     <t t-if="first and first.maquina_id and first.maquina_id.tipo == 'monocroma'">
+
                                         Blanco y Negro
+
                                     </t>
+
                                     <t t-else="">
+
                                         Color
+
                                     </t>
+
                                 </p>
+
                             </div>
+
                         </div>
+
                     </div>
 
-                    <!-- TABLA DE LECTURAS -->
+                    <!-- ===================================== -->
+                    <!-- TABLA DE LECTURAS                    -->
+                    <!-- ===================================== -->
+
                     <table class="table table-sm table-bordered">
+
                         <thead class="cc-table-header">
+
                             <tr>
-                                <th class="cc-table-cell">Referencia</th>
-                                <th class="cc-table-cell">Fecha</th>
-                                <th class="cc-table-cell">Mes Facturación</th>
-                                <th class="cc-table-cell text-right">Anterior B/N</th>
-                                <th class="cc-table-cell text-right">Actual B/N</th>
-                                <th class="cc-table-cell text-right">Total B/N</th>
+
+                                <th class="cc-table-cell">
+                                    Referencia
+                                </th>
+
+                                <th class="cc-table-cell">
+                                    Fecha
+                                </th>
+
+                                <th class="cc-table-cell">
+                                    Mes Facturación
+                                </th>
+
+                                <th class="cc-table-cell text-right">
+                                    Anterior B/N
+                                </th>
+
+                                <th class="cc-table-cell text-right">
+                                    Actual B/N
+                                </th>
+
+                                <th class="cc-table-cell text-right">
+                                    Total B/N
+                                </th>
+
                                 <t t-if="is_color">
-                                    <th class="cc-table-cell text-right">Anterior Color</th>
-                                    <th class="cc-table-cell text-right">Actual Color</th>
-                                    <th class="cc-table-cell text-right">Total Color</th>
+
+                                    <th class="cc-table-cell text-right">
+                                        Anterior Color
+                                    </th>
+
+                                    <th class="cc-table-cell text-right">
+                                        Actual Color
+                                    </th>
+
+                                    <th class="cc-table-cell text-right">
+                                        Total Color
+                                    </th>
+
                                 </t>
-                                <th class="cc-table-cell text-right">Total S/</th>
-                                <th class="cc-table-cell text-center">Estado</th>
+
+                                <th class="cc-table-cell text-right">
+                                    Total S/
+                                </th>
+
+                                <th class="cc-table-cell text-center">
+                                    Estado
+                                </th>
+
                             </tr>
+
                         </thead>
+
                         <tbody>
+
                             <t t-if="docs">
-                                <t t-foreach="docs.sorted(lambda r: r.fecha or r.create_date)" t-as="counter">
+
+                                <t t-foreach="docs.sorted(lambda r: r.fecha or r.create_date)"
+                                   t-as="counter">
+
                                     <tr>
+
+                                        <!-- Referencia -->
+
                                         <td class="cc-table-cell">
+
                                             <t t-esc="counter.name"/>
+
                                         </td>
+
+                                        <!-- Fecha -->
+
                                         <td class="cc-table-cell">
+
                                             <t t-if="counter.fecha">
+
                                                 <span t-field="counter.fecha"/>
+
                                             </t>
+
                                         </td>
+
+                                        <!-- Mes de facturación -->
+
                                         <td class="cc-table-cell">
+
                                             <t t-esc="counter.mes_facturacion or ''"/>
+
                                         </td>
+
+                                        <!-- Contador anterior B/N -->
+
                                         <td class="cc-table-cell cc-table-cell-num">
+
                                             <t t-esc="'{:,}'.format(counter.contador_anterior_bn or 0)"/>
+
                                         </td>
+
+                                        <!-- Contador actual B/N -->
+
                                         <td class="cc-table-cell cc-table-cell-num">
+
                                             <t t-esc="'{:,}'.format(counter.contador_actual_bn or 0)"/>
+
                                         </td>
+
+                                        <!-- Total B/N -->
+
                                         <td class="cc-table-cell cc-table-cell-num cc-table-cell-bold">
+
                                             <t t-esc="'{:,}'.format(counter.total_copias_bn or 0)"/>
+
                                         </td>
+
+                                        <!-- Contadores color -->
+
                                         <t t-if="is_color">
+
                                             <td class="cc-table-cell cc-table-cell-num">
+
                                                 <t t-esc="'{:,}'.format(counter.contador_anterior_color or 0)"/>
+
                                             </td>
+
                                             <td class="cc-table-cell cc-table-cell-num">
+
                                                 <t t-esc="'{:,}'.format(counter.contador_actual_color or 0)"/>
+
                                             </td>
+
                                             <td class="cc-table-cell cc-table-cell-num cc-table-cell-bold">
+
                                                 <t t-esc="'{:,}'.format(counter.total_copias_color or 0)"/>
+
                                             </td>
+
                                         </t>
+
+                                        <!-- Importe total -->
+
                                         <td class="cc-table-cell cc-table-cell-num cc-table-cell-bold">
-                                            <span t-field="counter.total" 
-                                                  t-options='{"widget": "monetary", "display_currency": counter.currency_id}'/>
+
+                                            <span t-field="counter.total"
+                                                  t-options='{
+                                                      "widget": "monetary",
+                                                      "display_currency": counter.currency_id
+                                                  }'/>
+
                                         </td>
+
+                                        <!-- Estado de la lectura -->
+
                                         <td class="cc-table-cell text-center">
+
                                             <span class="cc-state-badge">
+
                                                 <t t-esc="counter.state"/>
+
                                             </span>
+
                                         </td>
+
                                     </tr>
+
                                 </t>
+
                             </t>
+
                             <t t-else="">
+
                                 <tr>
-                                    <td class="cc-table-cell" colspan="11">
+
+                                    <td class="cc-table-cell"
+                                        t-att-colspan="11 if is_color else 8">
+
                                         Sin lecturas registradas.
+
                                     </td>
+
                                 </tr>
+
                             </t>
+
                         </tbody>
+
                     </table>
 
-                    <!-- RESUMEN SIMPLE -->
+                    <!-- ===================================== -->
+                    <!-- RESUMEN DEL PERÍODO                  -->
+                    <!-- ===================================== -->
+
                     <t t-if="docs">
-                        <t t-set="total_bn" t-value="sum(docs.mapped('total_copias_bn'))"/>
-                        <t t-set="total_color" t-value="sum(docs.mapped('total_copias_color'))"/>
-                        <t t-set="total_general" t-value="sum(docs.mapped('total'))"/>
-                        
+
+                        <t t-set="total_bn"
+                           t-value="sum(docs.mapped('total_copias_bn'))"/>
+
+                        <t t-set="total_color"
+                           t-value="sum(docs.mapped('total_copias_color'))"/>
+
+                        <t t-set="total_general"
+                           t-value="sum(docs.mapped('total'))"/>
+
                         <div class="cc-summary-box">
-                            <span class="cc-info-label">Resumen del período:</span>
-                            Total B/N: <span t-esc="'{:,}'.format(total_bn or 0)"/>
+
+                            <span class="cc-info-label">
+                                Resumen del período:
+                            </span>
+
+                            Total B/N:
+
+                            <span t-esc="'{:,}'.format(total_bn or 0)"/>
+
                             <t t-if="is_color">
-                                | Total Color: <span t-esc="'{:,}'.format(total_color or 0)"/>
+
+                                | Total Color:
+
+                                <span t-esc="'{:,}'.format(total_color or 0)"/>
+
                             </t>
+
                         </div>
 
-                        <!-- TOTAL A PAGAR -->
                         <div class="cc-total-box text-right">
-                            <span class="cc-info-label">TOTAL A PAGAR:</span>
-                            <span t-esc="total_general" 
-                                  t-options='{"widget": "monetary", "display_currency": first.currency_id}'/>
+
+                            <span class="cc-info-label">
+                                TOTAL A PAGAR:
+                            </span>
+
+                            <span t-esc="total_general"
+                                  t-options='{
+                                      "widget": "monetary",
+                                      "display_currency": first.currency_id
+                                  }'/>
+
                         </div>
+
                     </t>
 
-                    <!-- DETALLE POR USUARIO -->
+                    <!-- ===================================== -->
+                    <!-- DETALLE POR USUARIO                  -->
+                    <!-- Se elimina la tabla duplicada         -->
+                    <!-- ===================================== -->
+
                     <t t-if="any(doc.informe_por_usuario for doc in docs)">
-    <div class="card-container">
-        <h4 style="color: #1e293b; font-weight: 600; margin-bottom: 1.5rem;">
-            <i class="fa fa-users me-2"/>Detalle por Usuario
-        </h4>
-        <div class="table-responsive">
-            <table class="table table-sm">
-                <thead>
-                    <tr style="background-color: #f8fafc;">
-                        <th scope="col">Máquina</th>
-                        <th scope="col">Usuario / Empresa</th>
-                        <th scope="col" class="text-end">B/N</th>
 
-                        <!-- Columna Color solo si existe al menos una máquina color -->
-                        <t t-if="any(doc.maquina_id.tipo == 'color' for doc in docs)">
-                            <th scope="col" class="text-end">Color</th>
-                        </t>
+                        <div class="card-container">
 
-                        <th scope="col" class="text-end">Total</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <!-- DETALLE POR USUARIO -->
-<t t-if="any(doc.informe_por_usuario for doc in docs)">
-    <div class="card-container">
-        <h4 style="color: #1e293b; font-weight: 600; margin-bottom: 1.5rem;">
-            <i class="fa fa-users me-2"/>Detalle por Usuario
-        </h4>
-        <div class="table-responsive">
-            <table class="table table-sm">
-                <thead>
-                    <tr style="background-color: #f8fafc;">
-                        <th scope="col">Máquina</th>
-                        <th scope="col">Usuario / Empresa</th>
-                        <th scope="col" class="text-end">B/N</th>
+                            <h4 style="color: #1e293b; font-weight: 600; margin-bottom: 1.5rem;">
 
-                        <!-- Columna Color solo si existe al menos una máquina color -->
-                        <t t-if="is_color">
-                            <th scope="col" class="text-end">Color</th>
-                        </t>
+                                <i class="fa fa-users me-2"/>
 
-                        <th scope="col" class="text-end">Total</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <t t-foreach="docs.filtered(lambda d: d.informe_por_usuario)" t-as="doc">
-                            <t t-foreach="doc.usuario_detalle_ids" t-as="detalle">
-                                <tr>
-                                    <!-- Máquina -->
-                                    <td>
-                                        <t t-esc="doc.maquina_id.name.name"/> - 
-                                        <t t-esc="doc.serie"/>
-                                    </td>
+                                Detalle por Usuario
 
-                                    <!-- Usuario -->
-                                    <td>
-                                        <t t-esc="detalle.usuario_id.name"/>
-                                    </td>
+                            </h4>
 
-                                    <!-- B/N -->
-                                    <td class="text-end">
-                                        <t t-esc="'{:,}'.format(detalle.cantidad_bn or 0)"/>
-                                    </td>
+                            <div class="table-responsive">
 
-                                    <!-- Color -->
-                                    <t t-if="is_color">
-                                        <t t-if="doc.maquina_id.tipo == 'color'">
-                                            <td class="text-end">
-                                                <t t-esc="'{:,}'.format(detalle.cantidad_color or 0)"/>
-                                            </td>
+                                <table class="table table-sm">
+
+                                    <thead>
+
+                                        <tr style="background-color: #f8fafc;">
+
+                                            <th scope="col">
+                                                Máquina
+                                            </th>
+
+                                            <th scope="col">
+                                                Usuario / Empresa
+                                            </th>
+
+                                            <th scope="col" class="text-end">
+                                                B/N
+                                            </th>
+
+                                            <t t-if="is_color">
+
+                                                <th scope="col" class="text-end">
+                                                    Color
+                                                </th>
+
+                                            </t>
+
+                                            <th scope="col" class="text-end">
+                                                Total
+                                            </th>
+
+                                        </tr>
+
+                                    </thead>
+
+                                    <tbody>
+
+                                        <t t-foreach="docs.filtered(lambda d: d.informe_por_usuario)"
+                                           t-as="doc">
+
+                                            <t t-foreach="doc.usuario_detalle_ids"
+                                               t-as="detalle">
+
+                                                <tr>
+
+                                                    <td>
+
+                                                        <t t-esc="doc.maquina_id.name.name"/>
+
+                                                        -
+
+                                                        <t t-esc="doc.serie"/>
+
+                                                    </td>
+
+                                                    <td>
+
+                                                        <t t-esc="detalle.usuario_id.name"/>
+
+                                                    </td>
+
+                                                    <td class="text-end">
+
+                                                        <t t-esc="'{:,}'.format(detalle.cantidad_bn or 0)"/>
+
+                                                    </td>
+
+                                                    <t t-if="is_color">
+
+                                                        <t t-if="doc.maquina_id.tipo == 'color'">
+
+                                                            <td class="text-end">
+
+                                                                <t t-esc="'{:,}'.format(detalle.cantidad_color or 0)"/>
+
+                                                            </td>
+
+                                                        </t>
+
+                                                        <t t-else="">
+
+                                                            <td class="text-end">
+                                                                -
+                                                            </td>
+
+                                                        </t>
+
+                                                    </t>
+
+                                                    <td class="text-end">
+
+                                                        <t t-esc="'{:,}'.format(detalle.total_copias or 0)"/>
+
+                                                    </td>
+
+                                                </tr>
+
+                                            </t>
+
                                         </t>
-                                        <t t-else="">
-                                            <!-- Si esta máquina es mono pero hay otras color, dejamos vacío -->
-                                            <td class="text-end">-</td>
-                                        </t>
-                                    </t>
 
-                                    <!-- Total -->
-                                    <td class="text-end">
-                                        <t t-esc="'{:,}'.format(detalle.total_copias or 0)"/>
-                                    </td>
-                                </tr>
-                            </t>
-                        </t>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </t>
+                                    </tbody>
 
-                </tbody>
-            </table>
-        </div>
-    </div>
-</t>
+                                </table>
 
+                            </div>
+
+                        </div>
+
+                    </t>
+
+                    <!-- ===================================== -->
+                    <!-- PIE DEL DOCUMENTO                    -->
+                    <!-- ===================================== -->
 
                     <div class="cc-footer">
+
                         Generado el
+
                         <t t-esc="time.strftime('%d/%m/%Y %H:%M')"/>
-                        – Página <span class="page"/> / <span class="topage"/>
+
+                        – Página
+
+                        <span class="page"/>
+
+                        /
+
+                        <span class="topage"/>
+
                     </div>
+
                 </div>
 
             </t>
+
         </t>
+
     </template>
 
 </odoo>
