@@ -1,10 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+
+    <!-- Permisos del contacto -->
     <record id="view_partner_form_inherit_downloads" model="ir.ui.view">
         <field name="name">res.partner.form.inherit.downloads</field>
         <field name="model">res.partner</field>
         <field name="inherit_id" ref="base.view_partner_form"/>
         <field name="arch" type="xml">
+
             <xpath expr="//notebook" position="inside">
                 <page string="Permisos" name="permissions">
                     <group>
@@ -13,17 +16,20 @@
                     </group>
                 </page>
             </xpath>
+
         </field>
     </record>
-     <!-- Extender la vista de formulario de contacto -->
+
+    <!-- Licencias y seguridad del contacto -->
     <record id="view_partner_form_inherit_license" model="ir.ui.view">
         <field name="name">res.partner.form.inherit.license</field>
         <field name="model">res.partner</field>
         <field name="inherit_id" ref="base.view_partner_form"/>
         <field name="arch" type="xml">
-            <!-- Añadir el campo has_license en la pestaña de información general -->
+
+            <!-- Pestaña de licencias -->
             <xpath expr="//page[@name='internal_notes']" position="before">
-                <page string="Licencias">
+                <page string="Licencias" name="licenses">
                     <group>
                         <field name="has_license"/>
                         <field name="portal_empresa_ids"/>
@@ -35,10 +41,10 @@
                     </group>
                 </page>
             </xpath>
-            
-            <!-- Añadir una nueva pestaña de seguridad para administradores -->
+
+            <!-- Seguridad para administradores -->
             <xpath expr="//notebook" position="inside">
-                <page string="Seguridad" groups="base.group_system">
+                <page string="Seguridad" name="security" groups="base.group_system">
                     <group>
                         <field name="registration_ip" readonly="1"/>
                         <field name="registration_date" readonly="1"/>
@@ -46,18 +52,26 @@
                     </group>
                 </page>
             </xpath>
+
         </field>
     </record>
-    
-    <!-- Extender la vista de búsqueda -->
+
+    <!-- Filtro de contactos con licencia -->
     <record id="view_res_partner_filter_inherit" model="ir.ui.view">
         <field name="name">res.partner.select.inherit</field>
         <field name="model">res.partner</field>
         <field name="inherit_id" ref="base.view_res_partner_filter"/>
         <field name="arch" type="xml">
-            <xpath expr="//filter[@name='type_person']" position="after">
-                <filter string="Con Licencia" name="has_license" domain="[('has_license','=',True)]"/>
+
+            <xpath expr="//search" position="inside">
+                <filter
+                    string="Con Licencia"
+                    name="has_license"
+                    domain="[('has_license', '=', True)]"
+                />
             </xpath>
+
         </field>
     </record>
+
 </odoo>
