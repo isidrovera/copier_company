@@ -227,6 +227,7 @@
 
         'views/libro_reclamaciones_website.xml',
         'views/politica_cambios_devoluciones.xml',
+        'views/res_partner_views.xml',
     ],
 
     # =========================================================
