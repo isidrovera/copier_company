@@ -1,186 +1,508 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+
     <!-- ========================================= -->
     <!-- VISTA FORMULARIO -->
     <!-- ========================================= -->
+
     <record id="view_whatsapp_config_form" model="ir.ui.view">
         <field name="name">whatsapp.config.form</field>
         <field name="model">whatsapp.config</field>
         <field name="arch" type="xml">
+
             <form string="Configuración WhatsApp API">
+
                 <header>
-                    <button name="check_connection" 
-                            string="🔌 Verificar Conexión" 
-                            type="object" 
+
+                    <button name="check_connection"
+                            string="🔌 Verificar Conexión"
+                            type="object"
                             class="oe_highlight"/>
-                    <button name="action_open_qr_page" 
-                            string="📱 Ver Código QR" 
-                            type="object" 
+
+                    <button name="action_open_qr_page"
+                            string="📱 Ver Código QR"
+                            type="object"
                             class="oe_highlight"/>
-                    <button name="action_test_notification" 
-                            string="🧪 Enviar Prueba" 
+
+                    <button name="action_test_notification"
+                            string="🧪 Enviar Prueba"
                             type="object"/>
+
                 </header>
+
                 <sheet>
-                    <widget name="web_ribbon" title="Activo" bg_color="text-bg-success" invisible="not active"/>
-                    <widget name="web_ribbon" title="Inactivo" bg_color="text-bg-danger" invisible="active"/>
-                    
+
+                    <!-- Campos de control -->
+                    <field name="active" invisible="1"/>
+                    <field name="is_connected" invisible="1"/>
+
+                    <!-- Indicadores de estado -->
+                    <widget name="web_ribbon"
+                            title="Activo"
+                            bg_color="text-bg-success"
+                            invisible="not active"/>
+
+                    <widget name="web_ribbon"
+                            title="Inactivo"
+                            bg_color="text-bg-danger"
+                            invisible="active"/>
+
+                    <!-- Botones estadísticos -->
                     <div class="oe_button_box" name="button_box">
-                        <button name="toggle_active" 
-                                type="object" 
-                                class="oe_stat_button" 
-                                icon="fa-archive">
-                            <field name="active" widget="boolean_button" options="{'terminology': 'archive'}"/>
-                        </button>
-                        <button type="object" 
-                                name="check_connection" 
-                                class="oe_stat_button" 
-                                icon="fa-plug">
-                            <field name="is_connected" 
-                                   widget="boolean" 
-                                   options="{'terminology': {'string_true': 'Conectado', 'string_false': 'Desconectado', 'hover_true': '✅ WhatsApp Conectado', 'hover_false': '❌ WhatsApp Desconectado'}}"/>
-                        </button>
-                        <button name="action_view_notifications" 
-                                type="object" 
-                                class="oe_stat_button" 
-                                icon="fa-whatsapp">
+
+                        <!-- Archivar configuración -->
+                        <button name="action_archive"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-archive"
+                                invisible="not active">
+
                             <div class="o_field_widget o_stat_info">
-                                <span class="o_stat_value">
-                                    <field name="total_messages_sent" widget="integer"/>
+
+                                <span class="o_stat_text text-success">
+                                    Activo
                                 </span>
-                                <span class="o_stat_text">Mensajes Enviados</span>
+
+                                <span class="o_stat_text">
+                                    Archivar
+                                </span>
+
                             </div>
+
                         </button>
+
+                        <!-- Desarchivar configuración -->
+                        <button name="action_unarchive"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-undo"
+                                invisible="active">
+
+                            <div class="o_field_widget o_stat_info">
+
+                                <span class="o_stat_text text-danger">
+                                    Inactivo
+                                </span>
+
+                                <span class="o_stat_text">
+                                    Desarchivar
+                                </span>
+
+                            </div>
+
+                        </button>
+
+                        <!-- WhatsApp conectado -->
+                        <button name="check_connection"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-plug"
+                                invisible="not is_connected">
+
+                            <div class="o_field_widget o_stat_info">
+
+                                <span class="o_stat_text text-success fw-bold">
+                                    Conectado
+                                </span>
+
+                                <span class="o_stat_text">
+                                    WhatsApp
+                                </span>
+
+                            </div>
+
+                        </button>
+
+                        <!-- WhatsApp desconectado -->
+                        <button name="check_connection"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-plug"
+                                invisible="is_connected">
+
+                            <div class="o_field_widget o_stat_info">
+
+                                <span class="o_stat_text text-danger fw-bold">
+                                    Desconectado
+                                </span>
+
+                                <span class="o_stat_text">
+                                    WhatsApp
+                                </span>
+
+                            </div>
+
+                        </button>
+
+                        <!-- Mensajes enviados -->
+                        <button name="action_view_notifications"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-whatsapp">
+
+                            <div class="o_field_widget o_stat_info">
+
+                                <span class="o_stat_value">
+
+                                    <field name="total_messages_sent"
+                                           widget="integer"/>
+
+                                </span>
+
+                                <span class="o_stat_text">
+                                    Mensajes Enviados
+                                </span>
+
+                            </div>
+
+                        </button>
+
                     </div>
-                    
+
+                    <!-- Título -->
                     <div class="oe_title">
+
                         <label for="name" string="Configuración"/>
+
                         <h1>
-                            <field name="name" placeholder="Nombre de configuración..."/>
+
+                            <field name="name"
+                                   placeholder="Nombre de configuración..."/>
+
                         </h1>
+
                     </div>
-                    
+
+                    <!-- Configuración principal -->
                     <group>
-                        <group name="connection" string="🔗 Configuración de API">
-                            <field name="api_url" placeholder="http://localhost:3000"/>
-                            <field name="api_key" password="True"/>
+
+                        <group name="connection"
+                               string="🔗 Configuración de API">
+
+                            <field name="api_url"
+                                   placeholder="http://localhost:3000"/>
+
+                            <field name="api_key"
+                                   password="True"/>
+
                             <field name="session_name"/>
+
                             <field name="sequence"/>
+
                         </group>
-                        
-                        <group name="status" string="📊 Estado de Conexión">
-                            <field name="last_check" readonly="1"/>
-                            <field name="connection_status" widget="text" readonly="1"/>
+
+                        <group name="status"
+                               string="📊 Estado de Conexión">
+
+                            <field name="last_check"
+                                   readonly="1"/>
+
+                            <field name="connection_status"
+                                   widget="text"
+                                   readonly="1"/>
+
                         </group>
+
                     </group>
-                    
+
                     <notebook>
-                        <page string="📈 Estadísticas" name="stats">
+
+                        <!-- ========================================= -->
+                        <!-- ESTADÍSTICAS -->
+                        <!-- ========================================= -->
+
+                        <page string="📈 Estadísticas"
+                              name="stats">
+
                             <group>
+
                                 <group string="Mensajes">
-                                    <field name="total_messages_sent" readonly="1"/>
-                                    <field name="total_messages_failed" readonly="1"/>
-                                    <field name="last_message_date" readonly="1"/>
+
+                                    <field name="total_messages_sent"
+                                           readonly="1"/>
+
+                                    <field name="total_messages_failed"
+                                           readonly="1"/>
+
+                                    <field name="last_message_date"
+                                           readonly="1"/>
+
                                 </group>
+
                                 <group string="Opciones">
+
                                     <field name="log_messages"/>
+
                                     <field name="auto_verify_numbers"/>
+
                                 </group>
+
                             </group>
-                            
+
                             <group string="📊 Información">
-                                <div class="alert alert-info" role="alert">
-                                    <p><strong>ℹ️ Estadísticas Globales</strong></p>
+
+                                <div class="alert alert-info"
+                                     role="alert">
+
+                                    <p>
+                                        <strong>
+                                            ℹ️ Estadísticas Globales
+                                        </strong>
+                                    </p>
+
                                     <ul>
-                                        <li>Total enviados: <strong><field name="total_messages_sent" readonly="1" nolabel="1"/></strong></li>
-                                        <li>Total fallidos: <strong><field name="total_messages_failed" readonly="1" nolabel="1"/></strong></li>
-                                        <li>Tasa de éxito: <strong>
-                                            <field name="total_messages_sent" readonly="1" invisible="1"/>
-                                            <field name="total_messages_failed" readonly="1" invisible="1"/>
-                                        </strong></li>
+
+                                        <li>
+                                            Total enviados:
+                                            <strong>
+
+                                                <field name="total_messages_sent"
+                                                       readonly="1"
+                                                       nolabel="1"/>
+
+                                            </strong>
+                                        </li>
+
+                                        <li>
+                                            Total fallidos:
+                                            <strong>
+
+                                                <field name="total_messages_failed"
+                                                       readonly="1"
+                                                       nolabel="1"/>
+
+                                            </strong>
+                                        </li>
+
                                     </ul>
+
                                 </div>
+
                             </group>
+
                         </page>
-                        
-                        <page string="ℹ️ Información" name="info">
+
+                        <!-- ========================================= -->
+                        <!-- INFORMACIÓN -->
+                        <!-- ========================================= -->
+
+                        <page string="ℹ️ Información"
+                              name="info">
+
                             <group>
-                                <div class="alert alert-info" role="alert">
-                                    <h4>🔧 Configuración de WhatsApp API (Baileys)</h4>
-                                    <p>Esta configuración conecta Odoo con tu API de WhatsApp basada en Baileys.</p>
-                                    
-                                    <h5>📋 Pasos para configurar:</h5>
+
+                                <div class="alert alert-info"
+                                     role="alert">
+
+                                    <h4>
+                                        🔧 Configuración de WhatsApp API (Baileys)
+                                    </h4>
+
+                                    <p>
+                                        Esta configuración conecta Odoo con tu API de
+                                        WhatsApp basada en Baileys.
+                                    </p>
+
+                                    <h5>
+                                        📋 Pasos para configurar:
+                                    </h5>
+
                                     <ol>
-                                        <li>Ingresa la <strong>URL de tu API</strong> (ej: http://localhost:3000 o http://baileys-api:3000)</li>
-                                        <li>Ingresa tu <strong>API Key</strong> (configurada en tu servidor Baileys)</li>
-                                        <li>Click en <strong>"🔌 Verificar Conexión"</strong></li>
-                                        <li>Si muestra "Desconectado", click en <strong>"📱 Ver Código QR"</strong></li>
-                                        <li>Escanea el código QR desde WhatsApp en tu teléfono</li>
-                                        <li>Verifica nuevamente la conexión</li>
+
+                                        <li>
+
+                                            Ingresa la
+
+                                            <strong>URL de tu API</strong>
+
+                                            (ej: http://localhost:3000 o
+                                            http://baileys-api:3000).
+
+                                        </li>
+
+                                        <li>
+
+                                            Ingresa tu
+
+                                            <strong>API Key</strong>
+
+                                            (configurada en tu servidor Baileys).
+
+                                        </li>
+
+                                        <li>
+
+                                            Click en
+
+                                            <strong>
+                                                "🔌 Verificar Conexión"
+                                            </strong>.
+
+                                        </li>
+
+                                        <li>
+
+                                            Si muestra "Desconectado", click en
+
+                                            <strong>
+                                                "📱 Ver Código QR"
+                                            </strong>.
+
+                                        </li>
+
+                                        <li>
+
+                                            Escanea el código QR desde WhatsApp
+                                            en tu teléfono.
+
+                                        </li>
+
+                                        <li>
+
+                                            Verifica nuevamente la conexión.
+
+                                        </li>
+
                                     </ol>
-                                    
-                                    <h5>🧪 Probar Configuración:</h5>
-                                    <p>Una vez conectado, usa el botón <strong>"🧪 Enviar Prueba"</strong> para verificar que los mensajes se envían correctamente.</p>
-                                    
-                                    <h5>📝 Plantillas de Mensajes:</h5>
-                                    <p>Las plantillas de mensajes se configuran en: <strong>WhatsApp → Plantillas</strong></p>
-                                    <p>Allí podrás crear plantillas dinámicas para cualquier modelo de Odoo.</p>
+
+                                    <h5>
+                                        🧪 Probar Configuración:
+                                    </h5>
+
+                                    <p>
+
+                                        Una vez conectado, usa el botón
+
+                                        <strong>
+                                            "🧪 Enviar Prueba"
+                                        </strong>
+
+                                        para verificar que los mensajes
+                                        se envían correctamente.
+
+                                    </p>
+
+                                    <h5>
+                                        📝 Plantillas de Mensajes:
+                                    </h5>
+
+                                    <p>
+
+                                        Las plantillas de mensajes
+                                        se configuran en:
+
+                                        <strong>
+                                            WhatsApp → Plantillas
+                                        </strong>
+
+                                    </p>
+
+                                    <p>
+
+                                        Allí podrás crear plantillas dinámicas
+                                        para cualquier modelo de Odoo.
+
+                                    </p>
+
                                 </div>
+
                             </group>
+
                         </page>
+
                     </notebook>
+
                 </sheet>
+
                 <chatter/>
+
             </form>
+
         </field>
     </record>
 
     <!-- ========================================= -->
     <!-- VISTA LISTA -->
     <!-- ========================================= -->
+
     <record id="view_whatsapp_config_list" model="ir.ui.view">
         <field name="name">whatsapp.config.list</field>
         <field name="model">whatsapp.config</field>
         <field name="arch" type="xml">
-            <list string="Configuraciones WhatsApp" default_order="sequence, id">
-                <field name="sequence" widget="handle"/>
+
+            <list string="Configuraciones WhatsApp"
+                  default_order="sequence, id">
+
+                <field name="sequence"
+                       widget="handle"/>
+
                 <field name="name"/>
+
                 <field name="api_url"/>
-                <field name="is_connected" widget="boolean_toggle" readonly="1"/>
-                <field name="last_check" optional="show"/>
-                <field name="total_messages_sent" optional="show" sum="Total Enviados"/>
-                <field name="total_messages_failed" optional="hide" sum="Total Fallidos"/>
-                <field name="active" widget="boolean_toggle"/>
+
+                <field name="is_connected"
+                       widget="boolean_toggle"
+                       readonly="1"/>
+
+                <field name="last_check"
+                       optional="show"/>
+
+                <field name="total_messages_sent"
+                       optional="show"
+                       sum="Total Enviados"/>
+
+                <field name="total_messages_failed"
+                       optional="hide"
+                       sum="Total Fallidos"/>
+
+                <field name="active"
+                       widget="boolean_toggle"/>
+
             </list>
+
         </field>
     </record>
 
     <!-- ========================================= -->
     <!-- WIZARD: MENSAJE DE PRUEBA -->
     <!-- ========================================= -->
+
     <record id="view_whatsapp_test_message_wizard_form" model="ir.ui.view">
         <field name="name">whatsapp.test.message.wizard.form</field>
         <field name="model">whatsapp.test.message.wizard</field>
         <field name="arch" type="xml">
+
             <form string="Enviar Mensaje de Prueba">
+
                 <group>
-                    <field name="config_id" invisible="1"/>
-                    <field name="phone" placeholder="51987654321"/>
-                    <field name="message" widget="text"/>
+
+                    <field name="config_id"
+                           invisible="1"/>
+
+                    <field name="phone"
+                           placeholder="51987654321"/>
+
+                    <field name="message"
+                           widget="text"/>
+
                 </group>
+
                 <footer>
-                    <button string="📤 Enviar" 
-                            name="action_send_test" 
-                            type="object" 
+
+                    <button name="action_send_test"
+                            string="📤 Enviar"
+                            type="object"
                             class="oe_highlight"/>
-                    <button string="Cancelar" 
-                            class="btn-secondary" 
+
+                    <button string="Cancelar"
+                            class="btn-secondary"
                             special="cancel"/>
+
                 </footer>
+
             </form>
+
         </field>
     </record>
-
-    
 
 </odoo>
