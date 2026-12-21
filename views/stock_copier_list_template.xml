@@ -1,267 +1,496 @@
+<?xml version="1.0" encoding="utf-8"?>
 <odoo>
-  <!-- Página de listado de copiadoras con OWL mounting point -->
-  <template id="copier_list" name="Listado de Fotocopiadoras">
-      <t t-call="website.layout">
-          <div class="copier-list-container">
-              <div class="container py-3">
+    <template id="copier_list" name="Listado de Fotocopiadoras">
+        <t t-call="website.layout">
+            <div class="copier-list-container cc-stock">
+                <div class="container py-4 py-lg-5">
+                    <header class="cc-stock-header mb-4">
+                        <div>
+                            <h1 class="cc-stock-title mb-2">Stock de fotocopiadoras</h1>
+                            <p class="cc-stock-count mb-0">
+                                <strong t-out="stock_count"/> equipos encontrados
+                            </p>
+                        </div>
+                        <div class="btn-group cc-view-switch" role="group" aria-label="Vista del catálogo">
+                            <button id="btn-list-view" type="button" class="btn btn-outline-primary active" aria-pressed="true" aria-controls="list-view">
+                                <i class="fa fa-list me-2" aria-hidden="true"/> Lista
+                            </button>
+                            <button id="btn-kanban-view" type="button" class="btn btn-outline-primary" aria-pressed="false" aria-controls="kanban-view">
+                                <i class="fa fa-th-large me-2" aria-hidden="true"/> Tarjetas
+                            </button>
+                        </div>
+                    </header>
 
-                  <!-- Encabezado con contador de equipos -->
-                  <div class="d-flex justify-content-between align-items-center mb-3">
-                      <h2 class="mb-0">
-                          <i class="fa fa-print text-primary me-2"></i>Stock de Fotocopiadoras
-                          <span class="badge bg-secondary rounded-pill ms-2" t-out="stock_count"></span>
-                      </h2>
-                      <!-- Botones de vista - Iconos más grandes -->
-                      <div class="btn-group btn-group-sm" role="group" aria-label="Vista">
-                          <button id="btn-list-view" type="button" class="btn btn-outline-primary active">
-                              <i class="fa fa-list fa-lg"></i><span class="d-none d-sm-inline ms-1">Lista</span>
-                          </button>
-                          <button id="btn-kanban-view" type="button" class="btn btn-outline-primary">
-                              <i class="fa fa-th-large fa-lg"></i><span class="d-none d-sm-inline ms-1">Tarjetas</span>
-                          </button>
-                      </div>
-                  </div>
+                    <!-- Mismo aviso de acceso enviado por el controlador -->
+                    <div t-if="stock_access_message" class="cc-access-notice mb-4" role="status">
+                        <i class="fa fa-info-circle" aria-hidden="true"/>
+                        <div>
+                            <strong class="d-block mb-1">Acceso exclusivo para distribuidores</strong>
+                            <span t-out="stock_access_message"/>
+                        </div>
+                    </div>
 
-                  <!-- Aviso de acceso para clientes no distribuidores -->
-                  <div t-if="stock_access_message"
-                       class="alert alert-info border-0 shadow-sm d-flex align-items-start gap-3 mb-3"
-                       role="status">
-                      <i class="fa fa-info-circle fa-2x text-info" aria-hidden="true"/>
-                      <div>
-                          <strong class="d-block mb-1">Acceso exclusivo para distribuidores</strong>
-                          <span t-out="stock_access_message"/>
-                      </div>
-                  </div>
-
-                  <!-- Filtros compactos -->
-                  <div class="card mb-3 shadow-sm border-0">
-                      <div class="card-body p-3">
-                        <form id="filter-form" action="/stock-maquinas" method="get" class="row g-2">
-
-                              <div class="col-md-3 col-sm-6">
-                                  <div class="input-group input-group-sm">
-                                      <span class="input-group-text"><i class="fa fa-search"></i></span>
-                                      <input type="text" name="search" class="form-control" placeholder="Buscar..." t-att-value="search or ''"/>
-                                  </div>
-                              </div>
-                              <div class="col-md-3 col-sm-6">
-                                  <div class="input-group input-group-sm">
-                                      <span class="input-group-text"><i class="fa fa-tag"></i></span>
-                                      <select name="marca" class="form-select">
-                                          <option value="">Todas las marcas</option>
-                                          <t t-foreach="marcas" t-as="marca">
-                                              <option t-att-value="marca.id" t-att-selected="marca.id == (selected_marca or 0)"><t t-out="marca.name"/></option>
-                                          </t>
-                                      </select>
-                                  </div>
-                              </div>
-                              <div class="col-md-3 col-sm-6">
-                                  <div class="input-group input-group-sm">
-                                      <span class="input-group-text"><i class="fa fa-cog"></i></span>
-                                      <select name="tipo" class="form-select">
-                                          <option value="">Todos los tipos</option>
-                                          <option value="monocroma" t-att-selected="selected_tipo == 'monocroma'">Monocroma</option>
-                                          <option value="color" t-att-selected="selected_tipo == 'color'">Color</option>
-                                      </select>
-                                  </div>
-                              </div>
-                              <div class="col-md-3 col-sm-6">
-                                  <div class="input-group input-group-sm">
-                                      <span class="input-group-text"><i class="fa fa-filter"></i></span>
-                                      <select name="estado" class="form-select">
-                                          <option value="">Todos los estados</option>
-                                          <option value="available" t-att-selected="selected_estado == 'available'">Disponible</option>
-                                          <t t-if="is_stock_distributor">
-                                              <option value="importing" t-att-selected="selected_estado == 'importing'">En Importación</option>
-                                              <option value="unloading" t-att-selected="selected_estado == 'unloading'">En Descarga</option>
-                                          </t>
-                                      </select>
-                                  </div>
-                              </div>
-                             <!-- Checkbox para mostrar solo disponibles -->
-                                <div class="col-12">
-                                    <div class="form-check">
-                                        <input class="form-check-input" type="checkbox"
-                                            id="show-available-only"
-                                            name="available_only"
-                                            value="on"
-                                            t-att-checked="'available_only' in request.params and request.params.get('available_only') == 'on'"/>
-                                        <label class="form-check-label" for="show-available-only">
-                                            Mostrar solo máquinas disponibles
-                                        </label>
+                    <!-- Filtros: se conservan los nombres y valores enviados al servidor -->
+                    <section class="cc-stock-panel cc-filter-panel mb-4" aria-label="Filtros del catálogo">
+                        <form id="filter-form" action="/stock-maquinas" method="get">
+                            <div class="row g-3 align-items-end">
+                                <div class="col-12 col-sm-6 col-lg-3">
+                                    <label for="cc-search" class="form-label">Buscar equipo</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fa fa-search" aria-hidden="true"/></span>
+                                        <input id="cc-search" type="text" name="search" class="form-control"
+                                               placeholder="Buscar..." t-att-value="search or ''"/>
                                     </div>
                                 </div>
-                                
-  
-                            
-                              <div class="col-12 d-flex justify-content-end">
-                                  
-                                  <a href="/stock-maquinas" class="btn btn-sm btn-primary me-2"><i class="fa fa-times me-1"></i>Limpiar</a>
-                              </div>
-                          </form>
-                      </div>
-                  </div>
-
-                  <!-- Vista Lista -->
-                  <div id="list-view" class="table-responsive">
-                      <table class="table table-sm table-hover">
-                          <thead>
-                              <tr class="table-light">
-                                  <th>Imagen</th>
-                                  <th>Referencia</th>
-                                  <th>Marca / Modelo</th>
-                                  <th class="d-none d-md-table-cell">Tipo</th>
-                                  <th class="d-none d-md-table-cell">Contómetro</th>
-                                  <th>Precio</th>
-                                  <th>Estado</th>
-                                  <th>Acción</th>
-                              </tr>
-                          </thead>
-                          <tbody>
-                            <t t-if="not machines">
-                                <tr>
-                                    <td colspan="8" class="text-center py-4">
-                                        <div class="alert alert-info mb-0">
-                                            <i class="fa fa-info-circle me-2"></i>No hay máquinas disponibles.</div>
-                                    </td>
-                                </tr>
-                            </t>
-                            <t t-foreach="machines" t-as="machine">
-                                <tr t-att-class="machine.state == 'sold' and 'table-secondary' or ''">
-                                    <td class="align-middle">
-                                        <div class="avatar avatar-md">
-                                            <t t-if="machine.image">
-                                                <img class="img-thumbnail"
-                                                     style="max-width:80px; max-height:60px; object-fit:contain;"
-                                                     t-att-src="image_data_uri(machine.image)"
-                                                     alt="Imagen principal"/>
-                                            </t>
-                                            <t t-else="">
-                                                <img class="rounded p-1" style="width:48px;height:48px;object-fit:contain;"
-                                                     t-att-src="'/web/image?model=machine.model&amp;id=%s&amp;field=imagen' % machine.modelo_id.id"
-                                                     alt="Modelo"/>
-                                            </t>
-                                        </div>
-                                    </td>
-                                    <td class="align-middle"><t t-out="machine.name"/></td>
-                                    <td class="align-middle"><t t-out="machine.marca_id.name"/> / <t t-out="machine.modelo_id.name"/></td>
-                                    <td class="d-none d-md-table-cell align-middle">
-                                        <span t-if="machine.tipo=='monocroma'" class="badge bg-secondary">Mono</span>
-                                        <span t-else="" class="badge bg-info">Color</span>
-                                    </td>
-                                    <td class="d-none d-md-table-cell align-middle">
-                                        <small><i class="fa fa-print"/> <t t-out="machine.contometro"/></small>
-                                    </td>
-                                    <td class="align-middle"><span class="badge bg-success">$<t t-out="machine.sale_price"/> </span></td>
-                                    <td class="align-middle">
-                                        <t t-call="copier_company.machine_status_badge"/>
-                                        <t t-if="machine.reserved_by.id == user.partner_id.id">
-                                            <br/>
-                                            <span class="badge bg-primary mt-1">Tu máquina</span>
+                                <div class="col-12 col-sm-6 col-lg-3">
+                                    <label for="cc-marca" class="form-label">Marca</label>
+                                    <select id="cc-marca" name="marca" class="form-select">
+                                        <option value="">Todas las marcas</option>
+                                        <t t-foreach="marcas" t-as="marca">
+                                            <option t-att-value="marca.id" t-att-selected="marca.id == (selected_marca or 0)">
+                                                <t t-out="marca.name"/>
+                                            </option>
                                         </t>
-                                    </td>
-                                    <td class="align-middle">
-                                        <a t-att-href="'/stock-maquinas/%s' % machine.id"
-                                           class="btn btn-dark btn-sm rounded-pill shadow-sm px-3 py-2">
-                                            <i class="fa fa-eye fa-lg"></i>
-                                            <span class="ms-2">Detalle</span>
-                                        </a>
-                                    </td>
+                                    </select>
+                                </div>
+                                <div class="col-12 col-sm-6 col-lg-3">
+                                    <label for="cc-tipo" class="form-label">Tipo de impresión</label>
+                                    <select id="cc-tipo" name="tipo" class="form-select">
+                                        <option value="">Todos los tipos</option>
+                                        <option value="monocroma" t-att-selected="selected_tipo == 'monocroma'">Monocroma</option>
+                                        <option value="color" t-att-selected="selected_tipo == 'color'">Color</option>
+                                    </select>
+                                </div>
+                                <div class="col-12 col-sm-6 col-lg-3">
+                                    <label for="cc-estado" class="form-label">Estado</label>
+                                    <select id="cc-estado" name="estado" class="form-select">
+                                        <option value="">Todos los estados</option>
+                                        <option value="available" t-att-selected="selected_estado == 'available'">Disponible</option>
+                                        <t t-if="is_stock_distributor">
+                                            <option value="importing" t-att-selected="selected_estado == 'importing'">En Importación</option>
+                                            <option value="unloading" t-att-selected="selected_estado == 'unloading'">En Descarga</option>
+                                        </t>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="cc-filter-footer mt-3">
+                                <div class="form-check form-switch mb-0">
+                                    <input class="form-check-input" type="checkbox"
+                                           id="show-available-only" name="available_only" value="on"
+                                           t-att-checked="'available_only' in request.params and request.params.get('available_only') == 'on'"/>
+                                    <label class="form-check-label" for="show-available-only">
+                                        Mostrar solo máquinas disponibles
+                                    </label>
+                                </div>
+                                <div class="d-flex gap-2 flex-wrap">
+                                    <a href="/stock-maquinas" class="btn btn-outline-secondary">
+                                        <i class="fa fa-times me-1" aria-hidden="true"/> Limpiar
+                                    </a>
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="fa fa-search me-1" aria-hidden="true"/> Buscar
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </section>
+
+                    <!-- Vista de lista; IDs y rutas originales -->
+                    <div id="list-view" class="cc-stock-panel table-responsive">
+                        <table class="table cc-stock-table align-middle mb-0">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Imagen</th>
+                                    <th scope="col">Referencia</th>
+                                    <th scope="col">Marca / Modelo</th>
+                                    <th scope="col" class="d-none d-md-table-cell">Tipo</th>
+                                    <th scope="col" class="d-none d-md-table-cell">Contómetro</th>
+                                    <th scope="col">Precio</th>
+                                    <th scope="col">Estado</th>
+                                    <th scope="col"><span class="visually-hidden">Acción</span></th>
                                 </tr>
-                            </t>
-                        </tbody>
-                        
-                        
-                      </table>
-                  </div>
-
-                  <!-- Vista Kanban -->
-                
-                  <!-- Vista Kanban -->
-                  <div id="kanban-view" class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-xl-4 g-3" style="display:none">
-                    <t t-if="machines and len(machines) &gt; 0">
-                      <t t-foreach="machines" t-as="machine">
-                        <div class="col">
-                          <div t-att-class="'card h-100 shadow-sm copier-card ' + (machine.state == 'sold' and 'bg-light' or '')">
-                            <div class="position-relative">
-                              <t t-if="machine.image">
-                                <img class="card-img-top p-3"
-                                    style="height: 200px; object-fit: contain;"
-                                    t-att-src="image_data_uri(machine.image)"
-                                    alt="Imagen principal"/>
-                              </t>
-                              <t t-else="">
-                                <img class="card-img-top p-3"
-                                    style="height: 180px; object-fit: contain;"
-                                    src="/copier_company/static/src/img/placeholder-image.png"
-                                    alt="Sin imagen disponible"/>
-                              </t>
-                              <div class="position-absolute top-0 end-0 p-2">
-                                <t t-if="machine.tipo=='monocroma'" class="badge bg-secondary">Mono</t>
-                                <t t-else="" class="badge bg-info">Color</t>
-                              </div>
-                              <div class="position-absolute top-0 start-0 p-2">
-                                <t t-call="copier_company.machine_status_badge"/>
-                              </div>
-                            </div>
-                            <div class="card-body d-flex flex-column p-3">
-                              <h6 class="card-title text-truncate mb-2"><t t-out="machine.name"/></h6>
-                              <p class="small mb-1"><strong>Marca/Modelo:</strong> <t t-out="machine.marca_id.name"/> / <t t-out="machine.modelo_id.name"/></p>
-                              <p class="small mb-1"><strong>Contómetro:</strong> <t t-out="machine.contometro"/></p>
-                              <p class="mb-3"><strong>Precio:</strong> <span class="badge bg-success"><t t-out="machine.sale_price"/> $</span></p>
-                              <div class="mt-auto d-flex gap-2">
-                                <a t-att-href="'/stock-maquinas/%s' % machine.id" class="btn btn-sm btn-dark flex-grow-1">
-                                  <i class="fa fa-eye fa-lg me-1"></i>Detalles
-                                </a>
-                                <t t-if="machine.state=='available'">
-                                  <button type="button" class="btn btn-sm btn-primary flex-grow-1 reserve-btn" t-att-data-machine-id="machine.id">
-                                    <i class="fa fa-calendar-check fa-lg me-1"></i>Reservar
-                                  </button>
+                            </thead>
+                            <tbody>
+                                <t t-if="not machines">
+                                    <tr>
+                                        <td colspan="8">
+                                            <div class="cc-empty-catalog">
+                                                <i class="fa fa-search" aria-hidden="true"/>
+                                                <h2>No se encontraron máquinas</h2>
+                                                <a href="/stock-maquinas" class="btn btn-outline-primary">Limpiar filtros</a>
+                                            </div>
+                                        </td>
+                                    </tr>
                                 </t>
-                              </div>
-                              <t t-if="machine.state=='sold' and machine.reserved_by.id==user.partner_id.id">
-                                <div class="alert alert-success mt-2 p-2 text-center small">Adquirida por ti</div>
-                              </t>
+                                <t t-foreach="machines" t-as="machine">
+                                    <t t-set="list_image" t-value="machine.image or machine.modelo_id.imagen"/>
+                                    <tr t-att-class="'cc-sold-row' if machine.state == 'sold' else ''">
+                                        <td>
+                                            <a t-att-href="'/stock-maquinas/%s' % machine.id" class="cc-stock-thumb"
+                                               t-att-aria-label="'Ver detalle de %s' % machine.name">
+                                                <img t-if="list_image" t-att-src="image_data_uri(list_image)"
+                                                     t-att-alt="machine.modelo_id.name or machine.name" loading="lazy"/>
+                                                <i t-else="" class="fa fa-print" aria-hidden="true"/>
+                                            </a>
+                                        </td>
+                                        <td class="cc-stock-reference"><t t-out="machine.name"/></td>
+                                        <td class="cc-model-cell">
+                                            <div t-if="machine.marca_id" class="cc-stock-brand"><t t-out="machine.marca_id.name"/></div>
+                                            <a t-att-href="'/stock-maquinas/%s' % machine.id" class="cc-stock-model text-decoration-none">
+                                                <t t-out="machine.modelo_id.name or machine.name"/>
+                                            </a>
+                                        </td>
+                                        <td class="d-none d-md-table-cell">
+                                            <span t-if="machine.tipo" class="badge cc-type-badge"><span t-field="machine.tipo"/></span>
+                                            <span t-else="" class="cc-muted">—</span>
+                                        </td>
+                                        <td class="d-none d-md-table-cell cc-counter">
+                                            <span t-field="machine.contometro"/>
+                                            <span class="cc-muted small d-block">páginas</span>
+                                        </td>
+                                        <td class="cc-stock-price text-nowrap">$<t t-out="machine.sale_price"/></td>
+                                        <td>
+                                            <div class="d-flex flex-column align-items-start gap-1">
+                                                <t t-call="copier_company.machine_status_badge"/>
+                                                <span t-if="machine.reserved_by.id == user.partner_id.id"
+                                                      class="badge cc-owned-badge">Tu máquina</span>
+                                            </div>
+                                        </td>
+                                        <td class="text-end">
+                                            <a t-att-href="'/stock-maquinas/%s' % machine.id" class="btn btn-outline-primary btn-sm cc-detail-link">
+                                                Detalle <i class="fa fa-angle-right ms-1" aria-hidden="true"/>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Vista de tarjetas -->
+                    <div id="kanban-view" class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-4" style="display:none">
+                        <t t-if="machines and len(machines) &gt; 0">
+                            <t t-foreach="machines" t-as="machine">
+                                <t t-set="card_image" t-value="machine.image or machine.modelo_id.imagen"/>
+                                <div class="col">
+                                    <article t-att-class="'card copier-card cc-stock-card h-100' + (' cc-sold-card' if machine.state == 'sold' else '')">
+                                        <div class="cc-card-top">
+                                            <div class="d-flex justify-content-between align-items-start flex-wrap gap-1">
+                                                <t t-call="copier_company.machine_status_badge"/>
+                                                <span t-if="machine.tipo" class="badge cc-type-badge"><span t-field="machine.tipo"/></span>
+                                            </div>
+                                            <a t-att-href="'/stock-maquinas/%s' % machine.id" class="cc-card-image"
+                                               t-att-aria-label="'Ver detalle de %s' % machine.name">
+                                                <img t-if="card_image" t-att-src="image_data_uri(card_image)"
+                                                     t-att-alt="machine.modelo_id.name or machine.name" loading="lazy"/>
+                                                <div t-else="" class="cc-card-no-image">
+                                                    <i class="fa fa-print" aria-hidden="true"/>
+                                                    <span>Sin imagen disponible</span>
+                                                </div>
+                                            </a>
+                                        </div>
+
+                                        <div class="card-body d-flex flex-column">
+                                            <div t-if="machine.marca_id" class="cc-stock-brand mb-1" t-out="machine.marca_id.name"/>
+                                            <h2 class="cc-card-title mb-1">
+                                                <a t-att-href="'/stock-maquinas/%s' % machine.id" class="text-decoration-none">
+                                                    <t t-out="machine.modelo_id.name or machine.name"/>
+                                                </a>
+                                            </h2>
+                                            <div class="cc-muted small mb-3">Ref. <t t-out="machine.name"/></div>
+                                            <div class="cc-card-counter mb-3">
+                                                <i class="fa fa-print" aria-hidden="true"/>
+                                                <div>
+                                                    <div class="cc-muted small">Contómetro</div>
+                                                    <div class="fw-semibold"><span t-field="machine.contometro"/> páginas</div>
+                                                </div>
+                                            </div>
+                                            <div class="mt-auto">
+                                                <div class="cc-muted small">Precio de venta</div>
+                                                <div class="cc-card-price mb-3">$<t t-out="machine.sale_price"/></div>
+                                                <div class="d-flex flex-wrap gap-2">
+                                                    <a t-att-href="'/stock-maquinas/%s' % machine.id" class="btn btn-outline-primary flex-grow-1">
+                                                        Detalles
+                                                    </a>
+                                                    <t t-if="machine.state=='available'">
+                                                        <button type="button" class="btn btn-primary flex-grow-1 reserve-btn"
+                                                                t-att-data-machine-id="machine.id">
+                                                            <i class="fa fa-calendar-check-o me-1" aria-hidden="true"/> Reservar
+                                                        </button>
+                                                    </t>
+                                                </div>
+                                                <div t-if="machine.state=='sold' and machine.reserved_by.id==user.partner_id.id"
+                                                     class="cc-purchased mt-3">
+                                                    <i class="fa fa-check-circle me-1" aria-hidden="true"/> Adquirida por ti
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </article>
+                                </div>
+                            </t>
+                        </t>
+                        <t t-else="">
+                            <div class="col-12 w-100">
+                                <div class="cc-stock-panel cc-empty-catalog">
+                                    <i class="fa fa-search" aria-hidden="true"/>
+                                    <h2>No se encontraron máquinas</h2>
+                                    <a href="/stock-maquinas" class="btn btn-outline-primary">Limpiar filtros</a>
+                                </div>
                             </div>
-                          </div>
+                        </t>
+                    </div>
+
+                    <!-- Confirmación de reserva; mismo formulario y CSRF -->
+                    <div class="modal fade" id="reserveModal" tabindex="-1" aria-labelledby="reserveModalLabel" aria-hidden="true">
+                        <div class="modal-dialog modal-dialog-centered">
+                            <div class="modal-content cc-reserve-modal">
+                                <div class="modal-header">
+                                    <h5 class="modal-title" id="reserveModalLabel">Confirmar reserva</h5>
+                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"/>
+                                </div>
+                                <div class="modal-body">
+                                    ¿Seguro que deseas reservar esta máquina? Tienes 48h para concretar.
+                                </div>
+                                <div class="modal-footer">
+                                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+                                    <form id="reserveForm" method="post">
+                                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                        <button type="submit" class="btn btn-primary">Confirmar reserva</button>
+                                    </form>
+                                </div>
+                            </div>
                         </div>
-                      </t>
-                    </t>
-                    <t t-else="">
-                      <div class="col-12">
-                        <div class="alert alert-info text-center"><i class="fa fa-info-circle me-2"></i>No hay máquinas.</div>
-                      </div>
-                    </t>
-                  </div>
+                    </div>
+                </div>
+            </div>
 
+            <style>
+                .cc-stock {
+                    --cc-border: var(--bs-border-color, #e4e7eb);
+                    --cc-muted: var(--bs-secondary-color, #64748b);
+                    --cc-surface: var(--bs-body-bg, #fff);
+                    --cc-soft: var(--bs-tertiary-bg, #f5f7fa);
+                    --cc-text: var(--bs-body-color, #212529);
+                    background: var(--cc-soft);
+                    color: var(--cc-text);
+                    min-height: 55vh;
+                }
+                .cc-stock .cc-stock-header {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    flex-wrap: wrap;
+                    gap: 1rem;
+                }
+                .cc-stock .cc-stock-title {
+                    font-size: clamp(1.7rem, 3vw, 2.4rem);
+                    font-weight: 720;
+                    letter-spacing: -.035em;
+                    line-height: 1.15;
+                }
+                .cc-stock .cc-stock-count, .cc-stock .cc-muted { color: var(--cc-muted); }
+                .cc-stock .cc-view-switch {
+                    background: var(--cc-surface);
+                    border: 1px solid var(--cc-border);
+                    border-radius: .75rem;
+                    padding: .25rem;
+                    gap: .25rem;
+                }
+                .cc-stock .cc-view-switch .btn {
+                    border: 0;
+                    border-radius: .5rem !important;
+                    font-weight: 600;
+                    padding: .5rem .9rem;
+                }
+                .cc-stock .cc-access-notice {
+                    display: flex;
+                    gap: .9rem;
+                    align-items: flex-start;
+                    background: var(--bs-info-bg-subtle, #e7f5ff);
+                    color: var(--bs-info-text-emphasis, #075985);
+                    border: 1px solid var(--bs-info-border-subtle, #bae6fd);
+                    border-radius: .8rem;
+                    padding: 1rem 1.2rem;
+                }
+                .cc-stock .cc-access-notice > i { font-size: 1.25rem; margin-top: .15rem; }
+                .cc-stock .cc-stock-panel {
+                    background: var(--cc-surface);
+                    border: 1px solid var(--cc-border);
+                    border-radius: 1rem;
+                    box-shadow: 0 4px 18px rgba(15, 23, 42, .045);
+                }
+                .cc-stock .cc-filter-panel { padding: clamp(1rem, 2.5vw, 1.5rem); }
+                .cc-stock .cc-filter-panel .form-label {
+                    color: var(--cc-muted);
+                    font-size: .82rem;
+                    font-weight: 600;
+                    margin-bottom: .4rem;
+                }
+                .cc-stock .cc-filter-panel .form-control,
+                .cc-stock .cc-filter-panel .form-select,
+                .cc-stock .cc-filter-panel .input-group-text { min-height: 43px; }
+                .cc-stock .cc-filter-panel .input-group-text {
+                    background: var(--cc-surface);
+                    color: var(--cc-muted);
+                    border-right: 0;
+                }
+                .cc-stock .cc-filter-panel .input-group .form-control { border-left: 0; }
+                .cc-stock .cc-filter-footer {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    flex-wrap: wrap;
+                    gap: .9rem;
+                    border-top: 1px solid var(--cc-border);
+                    padding-top: 1rem;
+                }
+                .cc-stock .cc-filter-footer .form-check-label { font-size: .9rem; }
+                .cc-stock .btn { font-weight: 600; }
+                .cc-stock .cc-stock-table th {
+                    background: var(--cc-soft);
+                    color: var(--cc-muted);
+                    font-size: .8rem;
+                    font-weight: 600;
+                    white-space: nowrap;
+                    padding: .95rem .8rem;
+                }
+                .cc-stock .cc-stock-table td { padding: .85rem .8rem; }
+                .cc-stock .cc-stock-table tr:last-child td { border-bottom: 0; }
+                .cc-stock .cc-stock-table tbody tr:hover { background: var(--cc-soft); }
+                .cc-stock .cc-sold-row { background: var(--cc-soft); }
+                .cc-stock .cc-stock-thumb {
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    width: 72px;
+                    height: 72px;
+                    background: #fff;
+                    border: 1px solid var(--cc-border);
+                    border-radius: .65rem;
+                    padding: 5px;
+                    color: #64748b;
+                    text-decoration: none;
+                }
+                .cc-stock .cc-stock-thumb img { width: 100%; height: 100%; object-fit: contain; }
+                .cc-stock .cc-stock-thumb > i { font-size: 1.5rem; }
+                .cc-stock .cc-stock-reference { font-size: .85rem; color: var(--cc-muted); }
+                .cc-stock .cc-model-cell { min-width: 145px; }
+                .cc-stock .cc-stock-brand { color: var(--cc-muted); font-size: .8rem; font-weight: 600; }
+                .cc-stock .cc-stock-model { color: var(--cc-text); font-weight: 650; }
+                .cc-stock .cc-stock-model:hover,
+                .cc-stock .cc-card-title a:hover { color: var(--bs-primary, #0d6efd); }
+                .cc-stock .cc-counter { font-variant-numeric: tabular-nums; white-space: nowrap; }
+                .cc-stock .cc-stock-price { font-weight: 700; color: var(--bs-primary, #0d6efd); font-variant-numeric: tabular-nums; }
+                .cc-stock .badge {
+                    font-size: .75rem;
+                    padding: .45rem .55rem;
+                    font-weight: 600;
+                    border-radius: .45rem;
+                }
+                .cc-stock .cc-type-badge {
+                    color: var(--cc-text);
+                    background: var(--cc-soft);
+                    border: 1px solid var(--cc-border);
+                }
+                .cc-stock .cc-owned-badge {
+                    color: var(--bs-primary-text-emphasis, #084298);
+                    background: var(--bs-primary-bg-subtle, #e7f1ff);
+                }
+                .cc-stock .cc-detail-link { white-space: nowrap; border-radius: .5rem; }
+                .cc-stock .cc-stock-card {
+                    border: 1px solid var(--cc-border);
+                    border-radius: 1rem;
+                    background: var(--cc-surface);
+                    overflow: hidden;
+                    box-shadow: 0 4px 16px rgba(15, 23, 42, .045);
+                    transition: border-color .2s, box-shadow .2s, transform .2s;
+                }
+                .cc-stock .cc-stock-card:hover {
+                    border-color: var(--bs-primary, #0d6efd);
+                    box-shadow: 0 8px 24px rgba(15, 23, 42, .08);
+                    transform: translateY(-2px);
+                }
+                .cc-stock .cc-card-top {
+                    padding: .9rem;
+                    border-bottom: 1px solid var(--cc-border);
+                }
+                .cc-stock .cc-card-image {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    height: 205px;
+                    background: #fff;
+                    padding: .75rem;
+                    margin-top: .75rem;
+                    border-radius: .5rem;
+                    text-decoration: none;
+                }
+                .cc-stock .cc-card-image img { width: 100%; height: 100%; object-fit: contain; }
+                .cc-stock .cc-card-no-image {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    flex-direction: column;
+                    gap: .7rem;
+                    color: #64748b;
+                    font-size: .85rem;
+                    text-align: center;
+                }
+                .cc-stock .cc-card-no-image > i { font-size: 2.75rem; }
+                .cc-stock .cc-card-title { font-size: 1.15rem; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
+                .cc-stock .cc-card-title a { color: var(--cc-text); }
+                .cc-stock .cc-card-counter {
+                    padding: .7rem .75rem;
+                    background: var(--cc-soft);
+                    border: 1px solid var(--cc-border);
+                    border-radius: .65rem;
+                    display: flex;
+                    align-items: center;
+                    gap: .75rem;
+                    font-size: .9rem;
+                }
+                .cc-stock .cc-card-counter > i { color: var(--bs-primary, #0d6efd); font-size: 1.15rem; }
+                .cc-stock .cc-card-price {
+                    font-size: 1.4rem;
+                    font-weight: 700;
+                    color: var(--bs-primary, #0d6efd);
+                    font-variant-numeric: tabular-nums;
+                }
+                .cc-stock .cc-purchased {
+                    background: var(--bs-success-bg-subtle, #e8f5e9);
+                    color: var(--bs-success-text-emphasis, #146c43);
+                    padding: .6rem;
+                    border-radius: .5rem;
+                    font-size: .85rem;
+                    text-align: center;
+                }
+                .cc-stock .cc-empty-catalog {
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    justify-content: center;
+                    padding: 3rem 1rem;
+                    text-align: center;
+                    gap: .8rem;
+                }
+                .cc-stock .cc-empty-catalog > i { color: var(--cc-muted); font-size: 2rem; }
+                .cc-stock .cc-empty-catalog h2 { font-size: 1.1rem; margin: 0; }
+                .cc-stock .cc-reserve-modal { border: 0; border-radius: 1rem; }
+                @media (max-width: 575.98px) {
+                    .cc-stock .cc-view-switch { width: 100%; }
+                    .cc-stock .cc-view-switch .btn { flex: 1; }
+                    .cc-stock .cc-stock-table td,
+                    .cc-stock .cc-stock-table th { padding: .75rem .55rem; }
+                    .cc-stock .cc-stock-thumb { width: 56px; height: 56px; }
+                    .cc-stock .cc-filter-footer > div:last-child { width: 100%; }
+                    .cc-stock .cc-filter-footer > div:last-child > * { flex: 1; }
+                }
+                @media (prefers-reduced-motion: reduce) {
+                    .cc-stock .cc-stock-card { transition: none; }
+                    .cc-stock .cc-stock-card:hover { transform: none; }
+                }
+            </style>
 
-                  <!-- Modal de confirmación -->
-                  <div class="modal fade" id="reserveModal" tabindex="-1" aria-labelledby="reserveModalLabel" aria-hidden="true">
-                      <div class="modal-dialog modal-dialog-centered">
-                          <div class="modal-content">
-                              <div class="modal-header">
-                                  <h5 class="modal-title" id="reserveModalLabel">Confirmar Reserva</h5>
-                                  <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                              </div>
-                              <div class="modal-body">
-                                  ¿Seguro que deseas reservar esta máquina? Tienes 48h para concretar.
-                              </div>
-                              <div class="modal-footer">
-                                  <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
-                                  <form id="reserveForm" method="post">
-                                      <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
-                                      <button type="submit" class="btn btn-primary">Confirmar Reserva</button>
-                                  </form>
-                              </div>
-                          </div>
-                      </div>
-                  </div>
-
-              </div>
-          </div>
-          <!-- CSS personalizado -->
-          <link rel="stylesheet" href="/copier_company/static/src/css/copier_list.css"/>
-          <script type="text/javascript">
+            <script type="text/javascript">
             document.addEventListener('DOMContentLoaded', function () {
           
                 var container = document.querySelector('.copier-list-container');
@@ -278,11 +507,15 @@
                         kanbanView.style.display = '';
                         btnList.classList.remove('active');
                         btnKanban.classList.add('active');
+                        btnKanban.setAttribute('aria-pressed', 'true');
+                        btnList.setAttribute('aria-pressed', 'false');
                     } else {
                         listView.style.display = 'block';
                         kanbanView.style.display = 'none';
                         btnList.classList.add('active');
                         btnKanban.classList.remove('active');
+                        btnKanban.setAttribute('aria-pressed', 'false');
+                        btnList.setAttribute('aria-pressed', 'true');
                     }
                     localStorage.setItem('copierViewPreference', mode);
                 }
@@ -317,7 +550,8 @@
                 }
             });
           </script>
-          <script>
+
+            <script>
             document.addEventListener('DOMContentLoaded', function () {
                 const form = document.getElementById('filter-form');
                 if (!form) return;
@@ -361,20 +595,16 @@
                 }
             });
         </script>
-       
-        
-          
-      </t>
-  </template>
+        </t>
+    </template>
 
-  <!-- Badge de estado de máquina -->
-  <template id="machine_status_badge" name="Machine Status Badge">
-      <span t-if="machine.state=='available'" class="badge bg-success"><i class="fa fa-check-circle me-1"></i>Disponible</span>
-      <span t-elif="machine.state=='reserved'" class="badge bg-warning text-dark"><i class="fa fa-clock me-1"></i>Reservada</span>
-      <span t-elif="machine.state=='pending_payment'" class="badge bg-warning text-dark"><i class="fa fa-money-bill me-1"></i>Pago Pendiente</span>
-      <span t-elif="machine.state=='sold'" class="badge bg-danger"><i class="fa fa-shopping-cart me-1"></i>Vendida</span>
-      <span t-elif="machine.state=='importing'" class="badge bg-info text-dark"><i class="fa fa-ship me-1"></i>Importando</span>
-      <span t-elif="machine.state=='unloading'" class="badge bg-info text-dark"><i class="fa fa-truck me-1"></i>Descargando</span>
-      <span t-else="" class="badge bg-secondary"><i class="fa fa-question-circle me-1"></i><t t-out="machine.state"/></span>
+    <template id="machine_status_badge" name="Machine Status Badge">
+      <span t-if="machine.state=='available'" class="badge bg-success"><i class="fa fa-check-circle me-1"/>Disponible</span>
+      <span t-elif="machine.state=='reserved'" class="badge bg-warning text-dark"><i class="fa fa-clock me-1"/>Reservada</span>
+      <span t-elif="machine.state=='pending_payment'" class="badge bg-warning text-dark"><i class="fa fa-money-bill me-1"/>Pago Pendiente</span>
+      <span t-elif="machine.state=='sold'" class="badge bg-danger"><i class="fa fa-shopping-cart me-1"/>Vendida</span>
+      <span t-elif="machine.state=='importing'" class="badge bg-info text-dark"><i class="fa fa-ship me-1"/>Importando</span>
+      <span t-elif="machine.state=='unloading'" class="badge bg-info text-dark"><i class="fa fa-truck me-1"/>Descargando</span>
+      <span t-else="" class="badge bg-secondary"><i class="fa fa-question-circle me-1"/><t t-out="machine.state"/></span>
   </template>
 </odoo>
