@@ -1,16 +1,17 @@
 # -*- coding: utf-8 -*-
-{
-    'name': 'Gestión de Fotocopiadoras',
 
-    'summary': 'Gestiona alquiler, venta y reparación de fotocopiadoras.',
+{
+    'name': "Gestión de Fotocopiadoras",
+
+    'summary': "Gestiona alquiler, venta y reparación de fotocopiadoras.",
 
     'description': """
         Módulo para gestionar inventario, contratos, tickets,
         portal y website para Copier Company.
     """,
 
-    'author': 'Isidro',
-    'website': 'https://copiercompanysac.com',
+    'author': "Isidro",
+    'website': "https://copiercompanysac.com",
     'category': 'Gestión de Equipos',
     'version': '20.0.1.0.0',
     'license': 'LGPL-3',
@@ -45,7 +46,7 @@
     'data': [
 
         # =====================================================
-        # SEGURIDAD
+        # SEGURIDAD - ODOO 20
         # =====================================================
 
         'security/portal_comercial_security.xml',
@@ -57,14 +58,12 @@
 
         'data/ir.secuencia.xml',
         'data/libro_reclamaciones_sequence.xml',
-        'data/plantillas_mail.xml',
-        'data/copier_soporte_mail.xml',
-        'data/whatsapp_service_templates.xml',
         'data/checklist_items_data.xml',
         'data/copier_company_data.xml',
 
         # =====================================================
         # REPORTES
+        # Deben cargarse antes de las plantillas de correo.
         # =====================================================
 
         'report/copier_company_report.xml',
@@ -75,6 +74,15 @@
         'report/report_service_request.xml',
         'report/quotation_simple_report.xml',
         'report/libro_reclamaciones_report.xml',
+
+        # =====================================================
+        # PLANTILLAS DE CORREO Y WHATSAPP
+        # Se cargan después de los reportes.
+        # =====================================================
+
+        'data/plantillas_mail.xml',
+        'data/copier_soporte_mail.xml',
+        'data/whatsapp_service_templates.xml',
 
         # =====================================================
         # VISTAS BASE
@@ -243,7 +251,7 @@
             'copier_company/static/src/js/onedrive_selector_dialog.js',
             'copier_company/static/src/xml/onedrive_selector_dialog.xml',
 
-            # Estilos generales del backend
+            # Estilos generales backend
             'copier_company/static/src/scss/copier_company_odoo19.scss',
         ],
 
@@ -253,9 +261,6 @@
 
         'web.assets_frontend': [
 
-            # Librería Chart.js
-            'https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js',
-
             # Estilos generales del portal
             'copier_company/static/src/css/counter_charts.css',
             'copier_company/static/src/css/cotizacion_styles.css',
@@ -263,7 +268,7 @@
             # Centro de descargas pCloud
             'copier_company/static/src/css/PcloudDescargas.css',
 
-            # Estilos del sitio web
+            # Otros estilos del sitio web
             'copier_company/static/src/css/copier_list.css',
             'copier_company/static/src/scss/copier_company_shop.scss',
             'copier_company/static/src/css/portal_commercial.css',
@@ -273,16 +278,27 @@
             'copier_company/static/src/js/manuals.js',
             'copier_company/static/src/js/counter_charts.js',
 
-            # Centro de descargas pCloud
+            # Centro de descargas pCloud - JavaScript
             'copier_company/static/src/js/PcloudDescargas.js',
 
-            # JavaScript del sitio web
+            # Otros JavaScript del sitio web
             'copier_company/static/src/js/cotizacion.js',
             'copier_company/static/src/js/copier_homepage_scripts.js',
             'copier_company/static/src/js/copier_services_scripts.js',
 
             # Plantillas frontend
             'copier_company/static/src/xml/counter_charts_templates.xml',
+        ],
+
+        # =====================================================
+        # LIBRERÍAS FRONTEND
+        # =====================================================
+
+        'website.assets_frontend_lib': [
+            (
+                'https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js',
+                {'type': 'external'}
+            ),
         ],
 
         # =====================================================
