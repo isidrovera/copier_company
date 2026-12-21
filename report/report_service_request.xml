@@ -2,8 +2,9 @@
 <odoo>
 
     <!-- ===================================================== -->
-    <!-- FORMATO DE PAPEL A4 VERTICAL -->
+    <!-- FORMATO DE PAPEL A4 VERTICAL                          -->
     <!-- ===================================================== -->
+
     <record id="paperformat_service_request_portrait" model="report.paperformat">
         <field name="name">Service Request Portrait</field>
         <field name="format">A4</field>
@@ -18,22 +19,22 @@
     </record>
 
     <!-- ===================================================== -->
-    <!-- ACCIÓN DEL REPORTE -->
+    <!-- ACCIÓN DEL REPORTE - ODOO 20                          -->
     <!-- ===================================================== -->
+
     <record id="action_report_service_request" model="ir.actions.report">
         <field name="name">Reporte de Servicio Técnico</field>
         <field name="model">copier.service.request</field>
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">copier_company.report_service_request</field>
-        <field name="report_file">copier_company.report_service_request</field>
-        <field name="paperformat_id"
-               ref="copier_company.paperformat_service_request_portrait"/>
+        <field name="paperformat_id" ref="copier_company.paperformat_service_request_portrait"/>
         <field name="print_report_name">'Servicio - %s' % (object.name)</field>
     </record>
 
     <!-- ===================================================== -->
-    <!-- TEMPLATE -->
+    <!-- TEMPLATE QWEB                                         -->
     <!-- ===================================================== -->
+
     <template id="report_service_request">
 
         <t t-name="copier_company.report_service_request">
@@ -42,9 +43,7 @@
 
                 <style>
 
-                    /* =====================================================
-                       BASE
-                    ===================================================== */
+                    /* BASE */
 
                     * {
                         box-sizing: border-box;
@@ -69,9 +68,7 @@
                         background: #ffffff;
                     }
 
-                    /* =====================================================
-                       HEADER
-                    ===================================================== */
+                    /* CABECERA */
 
                     .hero-table {
                         width: 100%;
@@ -91,10 +88,6 @@
                     .hero-table td {
                         vertical-align: middle;
                     }
-
-                    /* =====================================================
-                       LOGO
-                    ===================================================== */
 
                     .hero-logo-cell {
                         width: 44%;
@@ -136,10 +129,6 @@
                         letter-spacing: 0.1px;
                     }
 
-                    /* =====================================================
-                       TÍTULO DERECHO
-                    ===================================================== */
-
                     .hero-title-cell {
                         width: 56%;
                         height: 96px;
@@ -174,10 +163,6 @@
                         margin-top: 4px;
                     }
 
-                    /* =====================================================
-                       META
-                    ===================================================== */
-
                     .report-meta {
                         width: 100%;
                         padding: 4px 3px 6px 3px;
@@ -205,19 +190,13 @@
                         font-weight: 600;
                     }
 
-                    /* =====================================================
-                       CONTENIDO
-                    ===================================================== */
+                    /* CONTENIDO */
 
                     .content-area {
                         width: 100%;
                         padding: 0;
                         margin: 0;
                     }
-
-                    /* =====================================================
-                       CONTENEDORES DOS COLUMNAS
-                    ===================================================== */
 
                     .split-table {
                         width: 100%;
@@ -234,23 +213,19 @@
                         border: none !important;
                     }
 
-                    .split-table > tbody > tr > td {
+                    .split-table &gt; tbody &gt; tr &gt; td {
                         width: 50%;
                         vertical-align: top;
                         padding: 0;
                     }
 
-                    .split-table > tbody > tr > td:first-child {
+                    .split-table &gt; tbody &gt; tr &gt; td:first-child {
                         padding-right: 3px;
                     }
 
-                    .split-table > tbody > tr > td:last-child {
+                    .split-table &gt; tbody &gt; tr &gt; td:last-child {
                         padding-left: 3px;
                     }
-
-                    /* =====================================================
-                       CARDS
-                    ===================================================== */
 
                     .card,
                     .extra-card,
@@ -275,10 +250,6 @@
                         margin: 0 0 7px 0;
                     }
 
-                    /* =====================================================
-                       TITULOS DE SECCIÓN
-                    ===================================================== */
-
                     .section-head {
                         width: 100%;
                         padding: 0 0 5px 0;
@@ -296,10 +267,7 @@
                         line-height: 1.15;
                     }
 
-                    /* =====================================================
-                       CAMPOS
-                       SIN BORDES INTERNOS
-                    ===================================================== */
+                    /* TABLAS DE INFORMACIÓN */
 
                     .field-table {
                         width: 100%;
@@ -356,10 +324,7 @@
                         word-break: break-word;
                     }
 
-                    /* =====================================================
-                       ESTADOS
-                       SOLO TEXTO - SIN FONDO
-                    ===================================================== */
+                    /* ESTADOS */
 
                     .status-text {
                         display: inline;
@@ -398,9 +363,7 @@
                         background: transparent !important;
                     }
 
-                    /* =====================================================
-                       FECHAS
-                    ===================================================== */
+                    /* FECHAS */
 
                     .mini-table {
                         width: 100%;
@@ -455,9 +418,7 @@
                         line-height: 1.2;
                     }
 
-                    /* =====================================================
-                       CONTADORES
-                    ===================================================== */
+                    /* CONTADORES */
 
                     .counter-table {
                         width: 100%;
@@ -511,9 +472,7 @@
                         font-weight: 900;
                     }
 
-                    /* =====================================================
-                       REPUESTOS
-                    ===================================================== */
+                    /* REPUESTOS */
 
                     .parts-notice {
                         margin: 0 0 6px 0;
@@ -579,9 +538,7 @@
                         border-radius: 4px;
                     }
 
-                    /* =====================================================
-                       EVIDENCIAS
-                    ===================================================== */
+                    /* EVIDENCIAS FOTOGRÁFICAS */
 
                     .evidence-table {
                         width: 100%;
@@ -636,9 +593,7 @@
                         border: none;
                     }
 
-                    /* =====================================================
-                       EVALUACIÓN
-                    ===================================================== */
+                    /* EVALUACIÓN */
 
                     .stars {
                         text-align: center;
@@ -648,9 +603,7 @@
                         margin: 5px 0;
                     }
 
-                    /* =====================================================
-                       FIRMAS
-                    ===================================================== */
+                    /* FIRMAS */
 
                     .sign-table {
                         width: 100%;
@@ -731,9 +684,7 @@
                         line-height: 1.2;
                     }
 
-                    /* =====================================================
-                       FOOTER
-                    ===================================================== */
+                    /* PIE DEL DOCUMENTO */
 
                     .footer-info {
                         margin-top: 7px;
@@ -759,9 +710,9 @@
 
                     <div class="report-shell">
 
-                        <!-- =================================================
-                             HEADER
-                        ================================================== -->
+                        <!-- ================================= -->
+                        <!-- CABECERA CORPORATIVA             -->
+                        <!-- ================================= -->
 
                         <table class="hero-table">
                             <tbody>
@@ -773,21 +724,15 @@
 
                                             <t t-if="docs[0].company_id.logo">
 
-                                                <img
-                                                    t-att-src="image_data_uri(docs[0].company_id.logo)"
-                                                    class="company-logo"
-                                                    alt="Logo Empresa"
-                                                />
+                                                <img t-att-src="image_data_uri(docs[0].company_id.logo)"
+                                                     class="company-logo"
+                                                     alt="Logo Empresa"/>
 
                                             </t>
 
                                             <t t-else="">
 
-                                                <span style="
-                                                    color:#94a3b8;
-                                                    font-size:11px;
-                                                    font-weight:700;
-                                                ">
+                                                <span style="color:#94a3b8;font-size:11px;font-weight:700;">
                                                     Logo
                                                 </span>
 
@@ -822,25 +767,21 @@
                             </tbody>
                         </table>
 
-                        <!-- =================================================
-                             NÚMERO / FECHA
-                        ================================================== -->
+                        <!-- Número y fecha del reporte -->
 
                         <div class="report-meta">
 
                             <span class="report-number">
-                                N°
-                                <t t-esc="docs[0].name"/>
+
+                                N° <t t-esc="docs[0].name"/>
+
                             </span>
 
-                            <span class="report-separator">
-                                |
-                            </span>
+                            <span class="report-separator"> | </span>
 
                             <span class="report-date">
 
-                                <t t-esc="
-                                    time.strftime('%d de %B de %Y')
+                                <t t-esc="time.strftime('%d de %B de %Y')
                                     .replace('January', 'Enero')
                                     .replace('February', 'Febrero')
                                     .replace('March', 'Marzo')
@@ -852,8 +793,7 @@
                                     .replace('September', 'Setiembre')
                                     .replace('October', 'Octubre')
                                     .replace('November', 'Noviembre')
-                                    .replace('December', 'Diciembre')
-                                "/>
+                                    .replace('December', 'Diciembre')"/>
 
                             </span>
 
@@ -861,25 +801,25 @@
 
                         <div class="content-area">
 
-                            <!-- =================================================
-                                 INFORMACIÓN GENERAL + CLIENTE
-                            ================================================== -->
+                            <!-- ================================= -->
+                            <!-- INFORMACIÓN GENERAL Y CLIENTE     -->
+                            <!-- ================================= -->
 
                             <table class="split-table">
 
                                 <tbody>
-
                                     <tr>
 
-                                        <!-- INFORMACIÓN GENERAL -->
                                         <td>
 
                                             <div class="split-panel">
 
                                                 <div class="section-head">
+
                                                     <div class="section-title">
                                                         Información General
                                                     </div>
+
                                                 </div>
 
                                                 <table class="field-table">
@@ -894,37 +834,23 @@
                                                                     Estado
                                                                 </div>
 
-                                                                <t
-                                                                    t-set="estado_dict"
-                                                                    t-value="{
-                                                                        'nuevo': ('status-info', 'Nuevo'),
-                                                                        'asignado': ('status-primary', 'Asignado'),
-                                                                        'confirmado': ('status-success', 'Confirmado'),
-                                                                        'en_ruta': ('status-warning', 'En Ruta'),
-                                                                        'en_sitio': ('status-warning', 'En Sitio'),
-                                                                        'pausado': ('status-warning', 'Pausado'),
-                                                                        'completado': ('status-success', 'Completado'),
-                                                                        'cancelado': ('status-danger', 'Cancelado')
-                                                                    }"
-                                                                />
+                                                                <t t-set="estado_dict"
+                                                                   t-value="{
+                                                                       'nuevo': ('status-info', 'Nuevo'),
+                                                                       'asignado': ('status-primary', 'Asignado'),
+                                                                       'confirmado': ('status-success', 'Confirmado'),
+                                                                       'en_ruta': ('status-warning', 'En Ruta'),
+                                                                       'en_sitio': ('status-warning', 'En Sitio'),
+                                                                       'pausado': ('status-warning', 'Pausado'),
+                                                                       'completado': ('status-success', 'Completado'),
+                                                                       'cancelado': ('status-danger', 'Cancelado')
+                                                                   }"/>
 
-                                                                <span
-                                                                    class="status-text"
-                                                                    t-att-class="
-                                                                        estado_dict.get(
-                                                                            docs[0].estado,
-                                                                            ('status-info', 'N/A')
-                                                                        )[0]
-                                                                    "
-                                                                >
-                                                                    <t
-                                                                        t-esc="
-                                                                            estado_dict.get(
-                                                                                docs[0].estado,
-                                                                                ('status-info', 'N/A')
-                                                                            )[1]
-                                                                        "
-                                                                    />
+                                                                <span class="status-text"
+                                                                      t-att-class="estado_dict.get(docs[0].estado, ('status-info', 'N/A'))[0]">
+
+                                                                    <t t-esc="estado_dict.get(docs[0].estado, ('status-info', 'N/A'))[1]"/>
+
                                                                 </span>
 
                                                             </td>
@@ -935,14 +861,8 @@
                                                                     SLA cumplido
                                                                 </div>
 
-                                                                <span
-                                                                    class="status-text"
-                                                                    t-att-class="
-                                                                        docs[0].sla_cumplido
-                                                                        and 'status-success'
-                                                                        or 'status-danger'
-                                                                    "
-                                                                >
+                                                                <span class="status-text"
+                                                                      t-att-class="docs[0].sla_cumplido and 'status-success' or 'status-danger'">
 
                                                                     <t t-if="docs[0].sla_cumplido">
                                                                         Cumplido
@@ -968,15 +888,7 @@
 
                                                                 <div class="value">
 
-                                                                    <t
-                                                                        t-esc="
-                                                                            round(
-                                                                                docs[0].duracion_real or 0,
-                                                                                2
-                                                                            )
-                                                                        "
-                                                                    />
-                                                                    horas
+                                                                    <t t-esc="round(docs[0].duracion_real or 0, 2)"/> horas
 
                                                                 </div>
 
@@ -992,17 +904,7 @@
 
                                                                     <t t-if="docs[0].solucion_aplicada">
 
-                                                                        <t
-                                                                            t-esc="
-                                                                                dict(
-                                                                                    docs[0]._fields[
-                                                                                        'solucion_aplicada'
-                                                                                    ].selection
-                                                                                ).get(
-                                                                                    docs[0].solucion_aplicada
-                                                                                )
-                                                                            "
-                                                                        />
+                                                                        <t t-esc="dict(docs[0]._fields['solucion_aplicada'].selection).get(docs[0].solucion_aplicada)"/>
 
                                                                     </t>
 
@@ -1024,15 +926,18 @@
 
                                         </td>
 
-                                        <!-- CLIENTE -->
+                                        <!-- DATOS DEL CLIENTE -->
+
                                         <td>
 
                                             <div class="split-panel">
 
                                                 <div class="section-head">
+
                                                     <div class="section-title">
                                                         Datos del Cliente
                                                     </div>
+
                                                 </div>
 
                                                 <table class="field-table">
@@ -1109,16 +1014,18 @@
 
                             </table>
 
-                            <!-- =================================================
-                                 EQUIPO
-                            ================================================== -->
+                            <!-- ================================= -->
+                            <!-- EQUIPO / DISPOSITIVO              -->
+                            <!-- ================================= -->
 
                             <div class="full-row card">
 
                                 <div class="section-head">
+
                                     <div class="section-title">
                                         Equipo / Dispositivo
                                     </div>
+
                                 </div>
 
                                 <table class="field-table">
@@ -1187,40 +1094,48 @@
 
                             </div>
 
-                            <!-- =================================================
-                                 DESCRIPCIÓN
-                            ================================================== -->
+                            <!-- ================================= -->
+                            <!-- DESCRIPCIÓN DEL PROBLEMA          -->
+                            <!-- ================================= -->
 
                             <div class="full-row card">
 
                                 <div class="section-head">
+
                                     <div class="section-title">
                                         Descripción del Problema
                                     </div>
+
                                 </div>
 
                                 <div class="plain-text">
+
                                     <t t-esc="docs[0].problema_reportado or '—'"/>
+
                                 </div>
 
                             </div>
 
-                            <!-- =================================================
-                                 RESULTADOS
-                            ================================================== -->
+                            <!-- ================================= -->
+                            <!-- RESULTADOS / OBSERVACIONES        -->
+                            <!-- ================================= -->
 
                             <div class="full-row card">
 
                                 <div class="section-head">
+
                                     <div class="section-title">
                                         Resultados / Observaciones
                                     </div>
+
                                 </div>
 
                                 <div class="plain-text">
 
                                     <t t-if="docs[0].trabajo_realizado">
+
                                         <t t-esc="docs[0].trabajo_realizado"/>
+
                                     </t>
 
                                     <t t-else="">
@@ -1231,14 +1146,12 @@
 
                             </div>
 
-                            <!-- =================================================
-                                 FECHAS
-                            ================================================== -->
+                            <!-- ================================= -->
+                            <!-- FECHAS DE ATENCIÓN                -->
+                            <!-- ================================= -->
 
                             <table class="mini-table">
-
                                 <tbody>
-
                                     <tr>
 
                                         <td>
@@ -1251,14 +1164,8 @@
 
                                                 <div class="mini-value">
 
-                                                    <t
-                                                        t-if="docs[0].fecha_inicio"
-                                                        t-esc="
-                                                            docs[0].fecha_inicio.strftime(
-                                                                '%d/%m/%Y %H:%M'
-                                                            )
-                                                        "
-                                                    />
+                                                    <t t-if="docs[0].fecha_inicio"
+                                                       t-esc="docs[0].fecha_inicio.strftime('%d/%m/%Y %H:%M')"/>
 
                                                     <t t-else="">
                                                         —
@@ -1280,14 +1187,8 @@
 
                                                 <div class="mini-value">
 
-                                                    <t
-                                                        t-if="docs[0].fecha_fin"
-                                                        t-esc="
-                                                            docs[0].fecha_fin.strftime(
-                                                                '%d/%m/%Y %H:%M'
-                                                            )
-                                                        "
-                                                    />
+                                                    <t t-if="docs[0].fecha_fin"
+                                                       t-esc="docs[0].fecha_fin.strftime('%d/%m/%Y %H:%M')"/>
 
                                                     <t t-else="">
                                                         —
@@ -1300,27 +1201,18 @@
                                         </td>
 
                                     </tr>
-
                                 </tbody>
-
                             </table>
 
-                            <!-- =================================================
-                                 CONTADORES
-                            ================================================== -->
+                            <!-- ================================= -->
+                            <!-- CONTADORES                        -->
+                            <!-- ================================= -->
 
-                            <t
-                                t-if="
-                                    docs[0].contador_bn
-                                    or docs[0].contador_color
-                                    or docs[0].contador_total
-                                "
-                            >
+                            <t t-if="docs[0].contador_bn or docs[0].contador_color or docs[0].contador_total">
 
                                 <table class="counter-table">
 
                                     <tbody>
-
                                         <tr>
 
                                             <td>
@@ -1333,13 +1225,7 @@
 
                                                     <div class="counter-value">
 
-                                                        <t
-                                                            t-esc="
-                                                                '{:,}'.format(
-                                                                    docs[0].contador_bn or 0
-                                                                )
-                                                            "
-                                                        />
+                                                        <t t-esc="'{:,}'.format(docs[0].contador_bn or 0)"/>
 
                                                     </div>
 
@@ -1357,13 +1243,7 @@
 
                                                     <div class="counter-value">
 
-                                                        <t
-                                                            t-esc="
-                                                                '{:,}'.format(
-                                                                    docs[0].contador_color or 0
-                                                                )
-                                                            "
-                                                        />
+                                                        <t t-esc="'{:,}'.format(docs[0].contador_color or 0)"/>
 
                                                     </div>
 
@@ -1381,13 +1261,7 @@
 
                                                     <div class="counter-value">
 
-                                                        <t
-                                                            t-esc="
-                                                                '{:,}'.format(
-                                                                    docs[0].contador_total or 0
-                                                                )
-                                                            "
-                                                        />
+                                                        <t t-esc="'{:,}'.format(docs[0].contador_total or 0)"/>
 
                                                     </div>
 
@@ -1403,54 +1277,56 @@
 
                             </t>
 
-                            <!-- =================================================
-                                 INSUMOS
-                            ================================================== -->
+                            <!-- ================================= -->
+                            <!-- INSUMOS Y REPUESTOS UTILIZADOS    -->
+                            <!-- ================================= -->
 
                             <t t-if="docs[0].insumos_utilizados">
 
                                 <div class="extra-card">
 
                                     <div class="section-head">
+
                                         <div class="section-title">
                                             Insumos / Repuestos Utilizados
                                         </div>
+
                                     </div>
 
                                     <div class="plain-text">
+
                                         <t t-esc="docs[0].insumos_utilizados"/>
+
                                     </div>
 
                                 </div>
 
                             </t>
 
-                            <!-- =================================================
-                                 REPUESTOS
-                            ================================================== -->
+                            <!-- ================================= -->
+                            <!-- REPUESTOS SOLICITADOS             -->
+                            <!-- ================================= -->
 
-                            <t
-                                t-if="
-                                    docs[0].requiere_repuestos
-                                    and docs[0].sale_order_id
-                                "
-                            >
+                            <t t-if="docs[0].requiere_repuestos and docs[0].sale_order_id">
 
                                 <div class="extra-card">
 
                                     <div class="section-head">
+
                                         <div class="section-title">
                                             Repuestos Solicitados
                                         </div>
+
                                     </div>
 
                                     <div class="parts-notice">
 
                                         <strong>Aviso importante:</strong>
 
-                                        Los siguientes repuestos fueron identificados
-                                        durante la atención técnica y quedan sujetos
-                                        a revisión de disponibilidad y aprobación comercial.
+                                        Los siguientes repuestos fueron
+                                        identificados durante la atención
+                                        técnica y quedan sujetos a revisión
+                                        de disponibilidad y aprobación comercial.
 
                                     </div>
 
@@ -1474,28 +1350,20 @@
 
                                         <tbody>
 
-                                            <t
-                                                t-foreach="docs[0].sale_order_id.order_line"
-                                                t-as="line"
-                                            >
+                                            <t t-foreach="docs[0].sale_order_id.order_line"
+                                               t-as="line">
 
                                                 <tr t-if="not line.display_type">
 
                                                     <td class="parts-description">
+
                                                         <t t-esc="line.name"/>
+
                                                     </td>
 
                                                     <td class="parts-quantity">
 
-                                                        <t
-                                                            t-esc="
-                                                                (
-                                                                    '{:,.2f}'.format(
-                                                                        line.product_uom_qty or 0
-                                                                    )
-                                                                ).rstrip('0').rstrip('.')
-                                                            "
-                                                        />
+                                                        <t t-esc="('{:,.2f}'.format(line.product_uom_qty or 0)).rstrip('0').rstrip('.')"/>
 
                                                     </td>
 
@@ -1513,11 +1381,15 @@
                                             Constancia de información:
                                         </strong>
 
-                                        Con su firma, el cliente confirma haber sido
-                                        informado sobre la necesidad técnica de los
-                                        repuestos descritos. Este documento no constituye
-                                        aceptación de precio ni aprobación de compra;
-                                        la cotización comercial será comunicada por separado.
+                                        Con su firma, el cliente confirma
+                                        haber sido informado sobre la
+                                        necesidad técnica de los
+                                        repuestos descritos.
+
+                                        Este documento no constituye
+                                        aceptación de precio ni aprobación
+                                        de compra; la cotización comercial
+                                        será comunicada por separado.
 
                                     </div>
 
@@ -1525,23 +1397,20 @@
 
                             </t>
 
-                            <!-- =================================================
-                                 EVIDENCIAS
-                            ================================================== -->
+                            <!-- ================================= -->
+                            <!-- EVIDENCIAS FOTOGRÁFICAS - ODOO 20 -->
+                            <!-- ================================= -->
 
-                            <t
-                                t-if="
-                                    docs[0].foto_antes
-                                    or docs[0].foto_despues
-                                "
-                            >
+                            <t t-if="docs[0].foto_antes or docs[0].foto_despues">
 
                                 <div class="extra-card">
 
                                     <div class="section-head">
+
                                         <div class="section-title">
                                             Evidencias Fotográficas
                                         </div>
+
                                     </div>
 
                                     <table class="evidence-table">
@@ -1549,6 +1418,8 @@
                                         <tbody>
 
                                             <tr>
+
+                                                <!-- Fotografía antes del servicio -->
 
                                                 <td t-if="docs[0].foto_antes">
 
@@ -1558,17 +1429,14 @@
                                                             Antes del Servicio
                                                         </div>
 
-                                                        <img
-                                                            t-att-src="
-                                                                'data:image/png;base64,%s'
-                                                                % docs[0].foto_antes
-                                                            "
-                                                            alt="Foto Antes"
-                                                        />
+                                                        <img t-att-src="image_data_uri(docs[0].foto_antes)"
+                                                             alt="Foto Antes"/>
 
                                                     </div>
 
                                                 </td>
+
+                                                <!-- Fotografía después del servicio -->
 
                                                 <td t-if="docs[0].foto_despues">
 
@@ -1578,13 +1446,8 @@
                                                             Después del Servicio
                                                         </div>
 
-                                                        <img
-                                                            t-att-src="
-                                                                'data:image/png;base64,%s'
-                                                                % docs[0].foto_despues
-                                                            "
-                                                            alt="Foto Después"
-                                                        />
+                                                        <img t-att-src="image_data_uri(docs[0].foto_despues)"
+                                                             alt="Foto Después"/>
 
                                                     </div>
 
@@ -1600,43 +1463,34 @@
 
                             </t>
 
-                            <!-- =================================================
-                                 EVALUACIÓN
-                            ================================================== -->
+                            <!-- ================================= -->
+                            <!-- EVALUACIÓN DEL CLIENTE            -->
+                            <!-- ================================= -->
 
                             <t t-if="docs[0].calificacion">
 
                                 <div class="extra-card">
 
                                     <div class="section-head">
+
                                         <div class="section-title">
                                             Evaluación del Cliente
                                         </div>
+
                                     </div>
 
                                     <div class="stars">
 
-                                        <t
-                                            t-esc="
-                                                '★ ' * int(docs[0].calificacion)
-                                            "
-                                        />
+                                        <t t-esc="'★ ' * int(docs[0].calificacion)"/>
 
                                     </div>
 
                                     <t t-if="docs[0].comentario_cliente">
 
-                                        <div
-                                            class="plain-text"
-                                            style="
-                                                margin-top:5px;
-                                                font-style:italic;
-                                            "
-                                        >
+                                        <div class="plain-text"
+                                             style="margin-top:5px;font-style:italic;">
 
-                                            <strong>
-                                                Comentario:
-                                            </strong>
+                                            <strong>Comentario:</strong>
 
                                             <t t-esc="docs[0].comentario_cliente"/>
 
@@ -1648,16 +1502,18 @@
 
                             </t>
 
-                            <!-- =================================================
-                                 FIRMAS
-                            ================================================== -->
+                            <!-- ================================= -->
+                            <!-- FIRMAS Y CONFORMIDAD              -->
+                            <!-- ================================= -->
 
                             <div class="extra-card">
 
                                 <div class="section-head">
+
                                     <div class="section-title">
                                         Firmas y Conformidad
                                     </div>
+
                                 </div>
 
                                 <table class="sign-table">
@@ -1665,6 +1521,8 @@
                                     <tbody>
 
                                         <tr>
+
+                                            <!-- Firma del técnico -->
 
                                             <td>
 
@@ -1682,12 +1540,7 @@
 
                                                     <div class="signature-name">
 
-                                                        <t
-                                                            t-esc="
-                                                                docs[0].tecnico_id.name
-                                                                or '___________________'
-                                                            "
-                                                        />
+                                                        <t t-esc="docs[0].tecnico_id.name or '___________________'"/>
 
                                                     </div>
 
@@ -1699,6 +1552,8 @@
 
                                             </td>
 
+                                            <!-- Firma del cliente - Odoo 20 -->
+
                                             <td>
 
                                                 <div class="signature-card">
@@ -1707,13 +1562,8 @@
 
                                                         <t t-if="docs[0].firma_cliente">
 
-                                                            <img
-                                                                t-att-src="
-                                                                    'data:image/png;base64,%s'
-                                                                    % docs[0].firma_cliente
-                                                                "
-                                                                alt="Firma Cliente"
-                                                            />
+                                                            <img t-att-src="image_data_uri(docs[0].firma_cliente)"
+                                                                 alt="Firma Cliente"/>
 
                                                         </t>
 
@@ -1728,29 +1578,22 @@
 
                                                     <div class="signature-name">
 
-                                                        <t
-                                                            t-esc="
-                                                                docs[0].nombre_firma
-                                                                or '___________________'
-                                                            "
-                                                        />
+                                                        <t t-esc="docs[0].nombre_firma or '___________________'"/>
 
                                                     </div>
 
                                                     <div class="signature-note">
 
-                                                        <t
-                                                            t-if="
-                                                                docs[0].requiere_repuestos
-                                                                and docs[0].sale_order_id
-                                                            "
-                                                        >
-                                                            Firma y conformidad de información
-                                                            de repuestos
+                                                        <t t-if="docs[0].requiere_repuestos and docs[0].sale_order_id">
+
+                                                            Firma y conformidad de información de repuestos
+
                                                         </t>
 
                                                         <t t-else="">
+
                                                             Firma y conformidad del servicio
+
                                                         </t>
 
                                                     </div>
@@ -1767,16 +1610,18 @@
 
                             </div>
 
-                            <!-- =================================================
-                                 FOOTER
-                            ================================================== -->
+                            <!-- ================================= -->
+                            <!-- PIE CORPORATIVO                   -->
+                            <!-- ================================= -->
 
                             <div class="footer-info">
 
                                 <p>
 
                                     <strong>
+
                                         <t t-esc="docs[0].company_id.name"/>
+
                                     </strong>
 
                                     <br/>
@@ -1784,37 +1629,33 @@
                                     <t t-if="docs[0].company_id.phone">
 
                                         Teléfono:
+
                                         <t t-esc="docs[0].company_id.phone"/>
 
                                     </t>
 
-                                    <t
-                                        t-if="
-                                            docs[0].company_id.phone
-                                            and docs[0].company_id.email
-                                        "
-                                    >
-                                        &#160; | &#160;
+                                    <t t-if="docs[0].company_id.phone and docs[0].company_id.email">
+
+                                        |
+
                                     </t>
 
                                     <t t-if="docs[0].company_id.email">
 
                                         Email:
+
                                         <t t-esc="docs[0].company_id.email"/>
 
                                     </t>
 
                                 </p>
 
-                                <p
-                                    style="
-                                        margin-top:3px;
-                                        font-size:6.2px;
-                                        color:#94a3b8;
-                                    "
-                                >
-                                    Este documento es válido como constancia del servicio
-                                    técnico realizado conforme a los términos acordados.
+                                <p style="margin-top:3px;font-size:6.2px;color:#94a3b8;">
+
+                                    Este documento es válido como constancia
+                                    del servicio técnico realizado conforme
+                                    a los términos acordados.
+
                                 </p>
 
                             </div>
