@@ -213,7 +213,8 @@
                                                     </a>
                                                     <t t-if="machine.state=='available'">
                                                         <button type="button" class="btn btn-primary flex-grow-1 reserve-btn"
-                                                                t-att-data-machine-id="machine.id">
+                                                                t-att-data-machine-id="machine.id"
+                                                                data-bs-toggle="modal" data-bs-target="#reserveModal">
                                                             <i class="fa fa-calendar-check-o me-1" aria-hidden="true"/> Reservar
                                                         </button>
                                                     </t>
@@ -490,111 +491,11 @@
                 }
             </style>
 
-            <script type="text/javascript">
-            document.addEventListener('DOMContentLoaded', function () {
-          
-                var container = document.querySelector('.copier-list-container');
-                if (!container) { return; }
-          
-                var btnList = container.querySelector('#btn-list-view');
-                var btnKanban = container.querySelector('#btn-kanban-view');
-                var listView = container.querySelector('#list-view');
-                var kanbanView = container.querySelector('#kanban-view');
-          
-                function toggleView(mode) {
-                    if (mode === 'kanban') {
-                        listView.style.display = 'none';
-                        kanbanView.style.display = '';
-                        btnList.classList.remove('active');
-                        btnKanban.classList.add('active');
-                        btnKanban.setAttribute('aria-pressed', 'true');
-                        btnList.setAttribute('aria-pressed', 'false');
-                    } else {
-                        listView.style.display = 'block';
-                        kanbanView.style.display = 'none';
-                        btnList.classList.add('active');
-                        btnKanban.classList.remove('active');
-                        btnKanban.setAttribute('aria-pressed', 'false');
-                        btnList.setAttribute('aria-pressed', 'true');
-                    }
-                    localStorage.setItem('copierViewPreference', mode);
-                }
-          
-                if (btnList) {
-                    btnList.addEventListener('click', function() {
-                        toggleView('list');
-                    });
-                }
-          
-                if (btnKanban) {
-                    btnKanban.addEventListener('click', function() {
-                        toggleView('kanban');
-                    });
-                }
-          
-                toggleView(localStorage.getItem('copierViewPreference') || 'list');
-          
-                var reserveBtns = container.querySelectorAll('.reserve-btn');
-                var reserveForm = container.querySelector('#reserveForm');
-                var reserveModalEl = container.querySelector('#reserveModal');
-          
-                if (typeof bootstrap !== 'undefined' &amp;&amp; reserveModalEl) {
-                    var reserveModal = new bootstrap.Modal(reserveModalEl);
-                    reserveBtns.forEach(function (btn) {
-                        btn.addEventListener('click', function () {
-                            var id = btn.dataset.machineId;
-                            reserveForm.action = '/stock-maquinas/' + id + '/reserve';
-                            reserveModal.show();
-                        });
-                    });
-                }
-            });
-          </script>
+            
 
-            <script>
-            document.addEventListener('DOMContentLoaded', function () {
-                const form = document.getElementById('filter-form');
-                if (!form) return;
-        
-                // Escuchar cambios en todos los selects, inputs y checkbox
-                const inputs = form.querySelectorAll('select, input[type="checkbox"], input[name="search"]');
-        
-                inputs.forEach(input =&gt;
-                {
-                    // Si es checkbox, manejar el cambio y asegurar valor
-                    if (input.type === 'checkbox') {
-                        input.addEventListener('change', function () {
-                            if (!input.checked) {
-                                input.setAttribute('value', 'off');
-                            } else {
-                                input.setAttribute('value', 'on');
-                            }
-                            form.submit();
-                        });
-                    } else if (input.name === 'search') {
-                        // Submit al presionar Enter en campo de búsqueda
-                        input.addEventListener('keydown', function (event) {
-                            if (event.key === 'Enter') {
-                                event.preventDefault();
-                                form.submit();
-                            }
-                        });
-                    } else {
-                        // Otros inputs (select)
-                        input.addEventListener('change', function () {
-                            form.submit();
-                        });
-                    }
-                });
-        
-                // Inicializar estado del checkbox según URL
-                const urlParams = new URLSearchParams(window.location.search);
-                const availableCheckbox = document.getElementById('show-available-only');
-                if (availableCheckbox &amp;&amp; urlParams.has('available_only')) {
-                    availableCheckbox.checked = urlParams.get('available_only') === 'on';
-                }
-            });
-        </script>
+            
+            <!-- JavaScript exclusivo del catálogo; no incluir también en el manifest -->
+            <script type="text/javascript" src="/copier_company/static/src/js/copier_list.js" defer="defer"></script>
         </t>
     </template>
 
