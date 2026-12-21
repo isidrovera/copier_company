@@ -115,23 +115,32 @@ class CopierStock(models.Model):
     # ---------------------------
     # CREATE
     # ---------------------------
-    @api.model
-    def create(self, vals):
-        if vals.get('name', _('New')) == _('New'):
-            seq = self.env['ir.sequence'].next_by_code('copier.stock') or _('New')
-            vals['name'] = seq
+    @api.model_create_multi
+    def create(self, vals_list):
+        # Preparar los valores de cada máquina sin modificar los
+        # diccionarios recibidos de otros módulos.
+        vals_list = [dict(vals) for vals in vals_list]
 
-        # Por defecto, el estado es 'importing'
-        if 'state' not in vals:
-            vals['state'] = 'importing'
+        for vals in vals_list:
+            if vals.get('name', _('New')) == _('New'):
+                seq = self.env['ir.sequence'].next_by_code('copier.stock') or _('New')
+                vals['name'] = seq
 
-        # Registrar fecha de importación si aplica
-        if vals.get('state') == 'importing' and 'import_date' not in vals:
-            vals['import_date'] = fields.Date.today()
+            # Por defecto, el estado es 'importing'.
+            if 'state' not in vals:
+                vals['state'] = 'importing'
 
-        record = super().create(vals)
-        record._create_default_checklist()
-        return record
+            # Registrar fecha de importación si aplica.
+            if vals.get('state') == 'importing' and 'import_date' not in vals:
+                vals['import_date'] = fields.Date.today()
+
+        records = super().create(vals_list)
+
+        # El helper ya admite recordsets y crea el checklist
+        # correspondiente al tipo de cada máquina.
+        records._create_default_checklist()
+
+        return records
 
     # ---------------------------
     # CHECKLIST
