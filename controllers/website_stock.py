@@ -34,7 +34,12 @@ class CustomerPortalStock(CustomerPortal):
             is_distributor
         """
         partner = self._get_current_partner()
-        return bool(partner.is_distributor)
+        # Si el campo no existe, no conceder acceso de distribuidor.
+        return bool(
+            partner
+            and 'is_distributor' in partner._fields
+            and partner.is_distributor
+        )
 
     def _get_portal_stock_domain(self):
         """
@@ -107,7 +112,12 @@ class WebsiteStock(http.Controller):
             res.partner.is_distributor
         """
         partner = self._get_current_partner()
-        return bool(partner.is_distributor)
+        # Si el campo no existe, no conceder acceso de distribuidor.
+        return bool(
+            partner
+            and 'is_distributor' in partner._fields
+            and partner.is_distributor
+        )
 
     def _get_visible_stock_domain(self):
         """
@@ -342,6 +352,14 @@ class WebsiteStock(http.Controller):
             'user': request.env.user,
             'page_name': 'stock_maquinas',
             'is_stock_distributor': self._is_stock_distributor(),
+            'stock_access_message': (
+                False if self._is_stock_distributor() else _(
+                    "Está visualizando únicamente las máquinas disponibles. "
+                    "El acceso a equipos en importación y descarga es exclusivo "
+                    "para distribuidores autorizados. Si desea convertirse en "
+                    "distribuidor, comuníquese con nuestro equipo comercial."
+                )
+            ),
             'stock_count': stock_count,
         })
 
